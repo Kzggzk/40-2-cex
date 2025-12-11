@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>40% Commission Rebate | KZG</title>
+  <meta name="description" content="Exclusive 40% commission rebate for crypto exchange registration. 20% automatic + 20% member bonus.">
+  
+  <!-- Prevent theme flash -->
+  <script>
+    (function(){
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })()
+  </script>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ========== Design Tokens ========== */
+    :root {
+      /* Light Theme */
+      --color-bg: #fafafa;
+      --color-surface: #ffffff;
+      --color-surface-hover: #f5f5f5;
+      --color-text-primary: #0a0a0a;
+      --color-text-secondary: #525252;
+      --color-text-tertiary: #a3a3a3;
+      --color-border: rgba(0,0,0,0.08);
+      --color-accent: #f59e0b;
+      --color-accent-hover: #d97706;
+      --color-accent-subtle: rgba(245,158,11,0.1);
+      --color-success: #10b981;
+      --color-warning: #f59e0b;
+      
+      /* Spacing */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      
+      /* Typography */
+      --font-sans: 'Space Grotesk', 'Noto Sans SC', system-ui, sans-serif;
+      --font-size-xs: 0.75rem;
+      --font-size-sm: 0.875rem;
+      --font-size-base: 1rem;
+      --font-size-lg: 1.125rem;
+      --font-size-xl: 1.25rem;
+      --font-size-2xl: 1.5rem;
+      --font-size-3xl: 2rem;
+      
+      /* Radius */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-full: 9999px;
+      
+      /* Shadows */
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+      
+      /* Transitions */
+      --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+      --duration-fast: 150ms;
+      --duration-normal: 200ms;
+    }
+    
+    :root[data-theme="dark"] {
+      --color-bg: #0a0a0a;
+      --color-surface: #141414;
+      --color-surface-hover: #1a1a1a;
+      --color-text-primary: #f5f5f5;
+      --color-text-secondary: #a3a3a3;
+      --color-text-tertiary: #525252;
+      --color-border: rgba(255,255,255,0.08);
+      --color-accent: #fbbf24;
+      --color-accent-hover: #fcd34d;
+      --color-accent-subtle: rgba(251,191,36,0.1);
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    
+    /* ========== Reset & Base ========== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-base);
+      line-height: 1.6;
+      color: var(--color-text-primary);
+      background: var(--color-bg);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* ========== Layout ========== */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-4);
+    }
+    
+    /* ========== Header ========== */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-8);
+    }
+    
+    .logo {
+      font-size: var(--font-size-lg);
+      font-weight: 700;
+      color: var(--color-text-primary);
+      letter-spacing: -0.02em;
+    }
+    
+    .controls {
+      display: flex;
+      gap: var(--space-2);
+    }
+    
+    .control-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-out);
+    }
+    
+    .control-btn:hover {
+      background: var(--color-surface-hover);
+      color: var(--color-text-primary);
+    }
+    
+    .lang-btn {
+      width: auto;
+      padding: 0 var(--space-3);
+      font-size: var(--font-size-sm);
+      font-weight: 500;
+    }
+    
+    /* ========== Hero ========== */
+    .hero {
+      text-align: center;
+      margin-bottom: var(--space-8);
+    }
+    
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-1) var(--space-3);
+      background: var(--color-accent-subtle);
+      color: var(--color-accent);
+      font-size: var(--font-size-sm);
+      font-weight: 500;
+      border-radius: var(--radius-full);
+      margin-bottom: var(--space-4);
+    }
+    
+    .hero-title {
+      font-size: var(--font-size-3xl);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: var(--space-3);
+    }
+    
+    .hero-title .accent {
+      color: var(--color-accent);
+    }
+    
+    .hero-desc {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-base);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    
+    /* ========== Formula Section ========== */
+    .formula {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      margin-bottom: var(--space-6);
+    }
+    
+    .formula-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+    
+    .formula-item {
+      text-align: center;
+    }
+    
+    .formula-number {
+      font-size: var(--font-size-2xl);
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+    
+    .formula-label {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .formula-op {
+      font-size: var(--font-size-xl);
+      color: var(--color-text-tertiary);
+      font-weight: 500;
+    }
+    
+    .formula-result .formula-number {
+      color: var(--color-accent);
+      font-size: var(--font-size-3xl);
+    }
+    
+    .formula-note {
+      margin-top: var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-border);
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      text-align: center;
+    }
+    
+    /* ========== Exchange Cards ========== */
+    .exchanges {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+    
+    .exchange-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      transition: all var(--duration-normal) var(--ease-out);
+    }
+    
+    .exchange-card:hover {
+      border-color: var(--color-accent);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .exchange-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-3);
+    }
+    
+    .exchange-name {
+      font-size: var(--font-size-lg);
+      font-weight: 600;
+    }
+    
+    .exchange-tag {
+      font-size: var(--font-size-xs);
+      padding: var(--space-1) var(--space-2);
+      background: var(--color-accent-subtle);
+      color: var(--color-accent);
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+    }
+    
+    .exchange-steps {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-4);
+    }
+    
+    .exchange-steps ol {
+      padding-left: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+    
+    .exchange-note {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+      padding: var(--space-2) var(--space-3);
+      background: var(--color-bg);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-4);
+    }
+    
+    .exchange-cta {
+      display: block;
+      width: 100%;
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-accent);
+      color: #0a0a0a;
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      transition: all var(--duration-fast) var(--ease-out);
+    }
+    
+    .exchange-cta:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-1px);
+    }
+    
+    .exchange-cta:active {
+      transform: translateY(0);
+    }
+    
+    /* ========== Notice Section ========== */
+    .notice {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      margin-bottom: var(--space-6);
+    }
+    
+    .notice-title {
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+      margin-bottom: var(--space-3);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    
+    .notice-list {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      padding-left: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    
+    .notice-highlight {
+      color: var(--color-warning);
+      font-weight: 500;
+    }
+    
+    /* ========== Footer ========== */
+    .footer {
+      text-align: center;
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--color-border);
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+    }
+    
+    /* ========== WeChat Modal ========== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--duration-normal) var(--ease-out);
+      z-index: 1000;
+    }
+    
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .modal {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      max-width: 360px;
+      width: 100%;
+      transform: translateY(20px);
+      transition: transform var(--duration-normal) var(--ease-out);
+    }
+    
+    .modal-overlay.active .modal {
+      transform: translateY(0);
+    }
+    
+    .modal-title {
+      font-size: var(--font-size-lg);
+      font-weight: 600;
+      margin-bottom: var(--space-3);
+      text-align: center;
+    }
+    
+    .modal-desc {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      text-align: center;
+      margin-bottom: var(--space-4);
+    }
+    
+    .modal-steps {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-5);
+      padding: var(--space-3);
+      background: var(--color-bg);
+      border-radius: var(--radius-md);
+    }
+    
+    .modal-steps ol {
+      padding-left: var(--space-5);
+    }
+    
+    .modal-btn {
+      display: block;
+      width: 100%;
+      padding: var(--space-3);
+      background: var(--color-accent);
+      color: #0a0a0a;
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+      text-align: center;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      margin-bottom: var(--space-2);
+    }
+    
+    .modal-btn-secondary {
+      background: transparent;
+      color: var(--color-text-secondary);
+      border: 1px solid var(--color-border);
+    }
+    
+    .copy-feedback {
+      font-size: var(--font-size-xs);
+      color: var(--color-success);
+      text-align: center;
+      margin-top: var(--space-2);
+      opacity: 0;
+      transition: opacity var(--duration-fast);
+    }
+    
+    .copy-feedback.show {
+      opacity: 1;
+    }
+    
+    /* ========== Responsive ========== */
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: var(--font-size-2xl);
+      }
+      
+      .formula-visual {
+        gap: var(--space-2);
+      }
+      
+      .formula-number {
+        font-size: var(--font-size-xl);
+      }
+      
+      .formula-result .formula-number {
+        font-size: var(--font-size-2xl);
+      }
+    }
+    
+    /* ========== Reduced Motion ========== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">KZG</div>
+      <div class="controls">
+        <button class="control-btn lang-btn" id="langToggle" title="Switch Language">EN</button>
+        <button class="control-btn" id="themeToggle" title="Toggle Theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span data-i18n="hero.badge">Member Exclusive</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="accent">40%</span> <span data-i18n="hero.title">Commission Rebate</span>
+      </h1>
+      <p class="hero-desc" data-i18n="hero.desc">
+        The maximum automatic rebate on any exchange is 20%. The extra 20% is a member-only bonus.
+      </p>
+    </section>
+    
+    <!-- Formula -->
+    <section class="formula">
+      <div class="formula-visual">
+        <div class="formula-item">
+          <div class="formula-number">20%</div>
+          <div class="formula-label" data-i18n="formula.auto">Auto Rebate</div>
+        </div>
+        <div class="formula-op">+</div>
+        <div class="formula-item">
+          <div class="formula-number">20%</div>
+          <div class="formula-label" data-i18n="formula.bonus">Member Bonus</div>
+        </div>
+        <div class="formula-op">=</div>
+        <div class="formula-item formula-result">
+          <div class="formula-number">40%</div>
+          <div class="formula-label" data-i18n="formula.total">Total</div>
+        </div>
+      </div>
+      <p class="formula-note" data-i18n="formula.note">
+        Register via link below → Send UID after registration → Get extra 20%
+      </p>
+    </section>
+    
+    <!-- Exchanges -->
+    <section class="exchanges">
+      <!-- Binance -->
+      <div class="exchange-card">
+        <div class="exchange-header">
+          <h2 class="exchange-name">Binance</h2>
+          <span class="exchange-tag">20% + 20%</span>
+        </div>
+        <div class="exchange-steps">
+          <ol>
+            <li data-i18n="binance.step1">Register via the link below (new account only)</li>
+            <li data-i18n="binance.step2">Complete registration & KYC</li>
+            <li data-i18n="binance.step3">Send your UID to KZG for bonus enrollment</li>
+          </ol>
+        </div>
+        <a href="https://www.maxweb.cab/join?ref=20YOURS" target="_blank" rel="noopener" class="exchange-cta" data-i18n="cta.register">
+          Register Now
+        </a>
+      </div>
+      
+      <!-- OKX -->
+      <div class="exchange-card">
+        <div class="exchange-header">
+          <h2 class="exchange-name">OKX</h2>
+          <span class="exchange-tag">20% + 20%</span>
+        </div>
+        <div class="exchange-steps">
+          <ol>
+            <li data-i18n="okx.step1">Register via the link below (new account only)</li>
+            <li data-i18n="okx.step2">Complete registration & KYC</li>
+            <li data-i18n="okx.step3">Contact KZG to adjust rebate ratio</li>
+          </ol>
+        </div>
+        <div class="exchange-note" data-i18n="okx.note">
+          ⚠️ Open in browser, not WeChat
+        </div>
+        <a href="https://www.oyicn.link/ul/6CngT5?channelId=7746860" target="_blank" rel="noopener" class="exchange-cta okx-link" data-i18n="cta.register">
+          Register Now
+        </a>
+      </div>
+    </section>
+    
+    <!-- Notice -->
+    <section class="notice">
+      <h3 class="notice-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 16v-4M12 8h.01"/>
+        </svg>
+        <span data-i18n="notice.title">Important Notes</span>
+      </h3>
+      <ul class="notice-list">
+        <li data-i18n="notice.item1">Must be a <span class="notice-highlight">new account</span> to qualify</li>
+        <li data-i18n="notice.item2">New registration requires fresh KYC, not re-registering with the same identity from a deleted account</li>
+        <li data-i18n="notice.item3">If you need to use existing KYC for new registration, please <span class="notice-highlight">DM KZG</span> for assistance</li>
+      </ul>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+      <p>© 2024 KZG. <span data-i18n="footer.disclaimer">For educational purposes only.</span></p>
+    </footer>
+  </div>
+  
+  <!-- WeChat Modal -->
+  <div class="modal-overlay" id="wechatModal">
+    <div class="modal">
+      <h2 class="modal-title" data-i18n="modal.title">Open in Browser</h2>
+      <p class="modal-desc" data-i18n="modal.desc">WeChat browser may not open external links properly.</p>
+      <div class="modal-steps">
+        <ol>
+          <li data-i18n="modal.step1">Tap "..." in top right corner</li>
+          <li data-i18n="modal.step2">Select "Open in Browser"</li>
+          <li data-i18n="modal.step3">Or copy link below</li>
+        </ol>
+      </div>
+      <button class="modal-btn" id="copyLink" data-i18n="modal.copy">Copy Link</button>
+      <button class="modal-btn modal-btn-secondary" id="closeModal" data-i18n="modal.close">Close</button>
+      <div class="copy-feedback" id="copyFeedback" data-i18n="modal.copied">Link copied!</div>
+    </div>
+  </div>
+  
+  <script>
+    // ========== Translations ==========
+    const translations = {
+      zh: {
+        hero: {
+          badge: '会员专属',
+          title: '手续费返还',
+          desc: '任何交易所的自动返佣上限都是 20%，额外的 20% 是会员专属福利。'
+        },
+        formula: {
+          auto: '自动返还',
+          bonus: '会员福利',
+          total: '总计',
+          note: '通过下方链接注册 → 注册后发送 UID → 获得额外 20%'
+        },
+        binance: {
+          step1: '通过下方链接注册（仅限新账号）',
+          step2: '完成注册及 KYC 认证',
+          step3: '将 UID 发送给 KZG 录入'
+        },
+        okx: {
+          step1: '通过下方链接注册（仅限新账号）',
+          step2: '完成注册及 KYC 认证',
+          step3: '联系 KZG 调整返佣比例',
+          note: '⚠️ 请在浏览器中打开，不要在微信内打开'
+        },
+        cta: {
+          register: '立即注册'
+        },
+        notice: {
+          title: '注意事项',
+          item1: '必须是<span class="notice-highlight">全新账号</span>才能享受',
+          item2: '新注册意味着全新 KYC，不是把以前的账号注销后用相同身份重新注册',
+          item3: '如需使用已有 KYC 进行新注册，请<span class="notice-highlight">私信 KZG</span> 协助处理'
+        },
+        footer: {
+          disclaimer: '仅供参考。'
+        },
+        modal: {
+          title: '请在浏览器中打开',
+          desc: '微信内置浏览器可能无法正常打开外部链接。',
+          step1: '点击右上角「...」',
+          step2: '选择「在浏览器中打开」',
+          step3: '或复制下方链接',
+          copy: '复制链接',
+          close: '关闭',
+          copied: '链接已复制！'
+        }
+      },
+      en: {
+        hero: {
+          badge: 'Member Exclusive',
+          title: 'Commission Rebate',
+          desc: 'The maximum automatic rebate on any exchange is 20%. The extra 20% is a member-only bonus.'
+        },
+        formula: {
+          auto: 'Auto Rebate',
+          bonus: 'Member Bonus',
+          total: 'Total',
+          note: 'Register via link below → Send UID after registration → Get extra 20%'
+        },
+        binance: {
+          step1: 'Register via the link below (new account only)',
+          step2: 'Complete registration & KYC',
+          step3: 'Send your UID to KZG for bonus enrollment'
+        },
+        okx: {
+          step1: 'Register via the link below (new account only)',
+          step2: 'Complete registration & KYC',
+          step3: 'Contact KZG to adjust rebate ratio',
+          note: '⚠️ Open in browser, not WeChat'
+        },
+        cta: {
+          register: 'Register Now'
+        },
+        notice: {
+          title: 'Important Notes',
+          item1: 'Must be a <span class="notice-highlight">new account</span> to qualify',
+          item2: 'New registration requires fresh KYC, not re-registering with the same identity from a deleted account',
+          item3: 'If you need to use existing KYC for new registration, please <span class="notice-highlight">DM KZG</span> for assistance'
+        },
+        footer: {
+          disclaimer: 'For educational purposes only.'
+        },
+        modal: {
+          title: 'Open in Browser',
+          desc: 'WeChat browser may not open external links properly.',
+          step1: 'Tap "..." in top right corner',
+          step2: 'Select "Open in Browser"',
+          step3: 'Or copy link below',
+          copy: 'Copy Link',
+          close: 'Close',
+          copied: 'Link copied!'
+        }
+      }
+    };
+    
+    // ========== State ==========
+    let currentLang = localStorage.getItem('lang') || 'zh';
+    let currentTheme = localStorage.getItem('theme') || 
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    let pendingLink = '';
+    
+    // ========== DOM Elements ==========
+    const langToggle = document.getElementById('langToggle');
+    const themeToggle = document.getElementById('themeToggle');
+    const wechatModal = document.getElementById('wechatModal');
+    const copyLinkBtn = document.getElementById('copyLink');
+    const closeModalBtn = document.getElementById('closeModal');
+    const copyFeedback = document.getElementById('copyFeedback');
+    const okxLinks = document.querySelectorAll('.okx-link');
+    
+    // ========== Helper Functions ==========
+    function isWechat() {
+      return /MicroMessenger/i.test(navigator.userAgent);
+    }
+    
+    function getNestedValue(obj, path) {
+      return path.split('.').reduce((acc, part) => acc && acc[part], obj);
+    }
+    
+    function updateTexts() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const text = getNestedValue(translations[currentLang], key);
+        if (text) {
+          el.innerHTML = text;
+        }
+      });
+      document.documentElement.lang = currentLang === 'zh' ? 'zh' : 'en';
+      langToggle.textContent = currentLang === 'zh' ? 'EN' : '中';
+    }
+    
+    function updateTheme() {
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      const sunIcon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`;
+      const moonIcon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+      themeToggle.innerHTML = currentTheme === 'dark' ? sunIcon : moonIcon;
+    }
+    
+    function showModal(link) {
+      pendingLink = link;
+      wechatModal.classList.add('active');
+    }
+    
+    function hideModal() {
+      wechatModal.classList.remove('active');
+      copyFeedback.classList.remove('show');
+    }
+    
+    async function copyToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copyFeedback.classList.add('show');
+        setTimeout(() => copyFeedback.classList.remove('show'), 2000);
+      } catch (err) {
+        // Fallback for older browsers
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        copyFeedback.classList.add('show');
+        setTimeout(() => copyFeedback.classList.remove('show'), 2000);
+      }
+    }
+    
+    // ========== Event Listeners ==========
+    langToggle.addEventListener('click', () => {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      localStorage.setItem('lang', currentLang);
+      updateTexts();
+    });
+    
+    themeToggle.addEventListener('click', () => {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', currentTheme);
+      updateTheme();
+    });
+    
+    // WeChat detection for OKX link
+    okxLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        if (isWechat()) {
+          e.preventDefault();
+          showModal(link.href);
+        }
+      });
+    });
+    
+    copyLinkBtn.addEventListener('click', () => {
+      copyToClipboard(pendingLink);
+    });
+    
+    closeModalBtn.addEventListener('click', hideModal);
+    
+    wechatModal.addEventListener('click', (e) => {
+      if (e.target === wechatModal) {
+        hideModal();
+      }
+    });
+    
+    // Listen for system theme changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('theme')) {
+        currentTheme = e.matches ? 'dark' : 'light';
+        updateTheme();
+      }
+    });
+    
+    // ========== Initialize ==========
+    updateTexts();
+    updateTheme();
+  </script>
+</body>
+</html>
