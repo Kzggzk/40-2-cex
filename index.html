@@ -2,9 +2,18 @@
 <html lang="zh" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>40% Commission Rebate | K</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>40% Commission Rebate / 40% 手续费返还 | K</title>
   <meta name="description" content="Exclusive 40% commission rebate for crypto exchange registration. 20% automatic + 20% member bonus.">
+  <meta property="og:title" content="40% Commission Rebate / 40% 手续费返还 | K">
+  <meta property="og:description" content="Register via link to get 20% auto rebate. Contact K to unlock extra 20% member bonus.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,Segoe UI,Roboto,Helvetica,Arial' font-size='34' fill='%23fbbf24'%3EK%3C/text%3E%3C/svg%3E">
   
   <script>
     (function(){
@@ -105,6 +114,13 @@
     
     .ctrl-btn:hover { background: var(--surface-hover); color: var(--text); }
     .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn:focus-visible,
+    .cta:focus-visible,
+    .modal-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .ctrl-btn:focus { outline: none; }
     
     /* Hero */
     .hero {
@@ -296,6 +312,11 @@
       border-radius: 14px;
       padding: 20px;
     }
+    /* Speed up initial render on long pages */
+    .formula, .exchanges, .notice {
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 600px;
+    }
     
     .notice-title {
       font-size: 0.875rem;
@@ -441,8 +462,8 @@
     <header class="header">
       <div class="logo">K</div>
       <div class="controls">
-        <button class="ctrl-btn" id="langToggle">EN</button>
-        <button class="ctrl-btn" id="themeToggle">
+        <button class="ctrl-btn" id="langToggle" type="button" aria-label="切换语言 / Toggle language">EN</button>
+        <button class="ctrl-btn" id="themeToggle" type="button" aria-label="切换主题 / Toggle theme">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="5"/>
             <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
@@ -542,9 +563,9 @@
   </div>
   
   <div class="modal-bg" id="modal">
-    <div class="modal">
-      <h2 data-i18n="m_title">请在浏览器中打开</h2>
-      <p data-i18n="m_desc">微信内置浏览器可能无法正常打开外部链接。</p>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+      <h2 id="modalTitle" data-i18n="m_title">请在浏览器中打开</h2>
+      <p id="modalDesc" data-i18n="m_desc">微信内置浏览器可能无法正常打开外部链接。</p>
       <div class="modal-steps">
         <ol>
           <li data-i18n="m1">点击右上角「...」</li>
@@ -552,8 +573,8 @@
           <li data-i18n="m3">或复制下方链接</li>
         </ol>
       </div>
-      <button class="modal-btn" id="copyBtn" data-i18n="m_copy">复制链接</button>
-      <button class="modal-btn modal-btn-secondary" id="closeBtn" data-i18n="m_close">关闭</button>
+      <button class="modal-btn" id="copyBtn" type="button" data-i18n="m_copy">复制链接</button>
+      <button class="modal-btn modal-btn-secondary" id="closeBtn" type="button" data-i18n="m_close">关闭</button>
       <div class="copy-ok" id="copyOk" data-i18n="m_copied">链接已复制！</div>
     </div>
   </div>
@@ -623,6 +644,7 @@
     let lang = localStorage.getItem('lang') || 'zh';
     let theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
     let pendingLink = '';
+    let lastActiveEl = null;
     
     const $ = s => document.querySelector(s);
     const $$ = s => document.querySelectorAll(s);
@@ -635,9 +657,10 @@
     const copyOk = $('#copyOk');
     
     const isWechat = () => /MicroMessenger/i.test(navigator.userAgent);
+    const i18nEls = $$('[data-i18n]');
     
     function updateLang() {
-      $$('[data-i18n]').forEach(el => {
+      i18nEls.forEach(el => {
         const key = el.dataset.i18n;
         if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
       });
@@ -653,13 +676,16 @@
     }
     
     function showModal(link) {
+      lastActiveEl = document.activeElement;
       pendingLink = link;
       modal.classList.add('active');
+      setTimeout(() => copyBtn.focus(), 0);
     }
     
     function hideModal() {
       modal.classList.remove('active');
       copyOk.classList.remove('show');
+      if (lastActiveEl && typeof lastActiveEl.focus === 'function') lastActiveEl.focus();
     }
     
     async function copy(text) {
@@ -702,12 +728,16 @@
     closeBtn.onclick = hideModal;
     modal.onclick = e => e.target === modal && hideModal();
     
-    matchMedia('(prefers-color-scheme:dark)').onchange = e => {
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) hideModal();
+    }, { passive: true });
+    
+    matchMedia('(prefers-color-scheme:dark)').addEventListener('change', e => {
       if (!localStorage.getItem('theme')) {
         theme = e.matches ? 'dark' : 'light';
         updateTheme();
       }
-    };
+    });
     
     updateLang();
     updateTheme();
