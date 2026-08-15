@@ -1,0 +1,4 @@
+CFBundleDisplayName = "时机";
+NSCalendarsUsageDescription = "时机会读取你的日历，把一年画成星空、一周画成潮汐、一天画成轨道。日程只留在这台设备上。";
+NSCalendarsFullAccessUsageDescription = "时机需要完整日历权限，才能在星空、潮汐和轨道里显示并编辑已有日程。我们不会上传任何内容。";
+NSCalendarsWriteOnlyAccessUsageDescription = "时机可以把你新建的日程写入苹果日历。之后也可以再授予完整权限，让星空里看见已有事件。";
