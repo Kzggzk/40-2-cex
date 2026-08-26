@@ -1,746 +1,806 @@
 <!DOCTYPE html>
-<html lang="zh" data-theme="dark">
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark light">
-  <title>40% Commission Rebate / 40% 手续费返还 | K</title>
-  <meta name="description" content="Exclusive 40% commission rebate for crypto exchange registration. 20% automatic + 20% member bonus.">
-  <meta property="og:title" content="40% Commission Rebate / 40% 手续费返还 | K">
-  <meta property="og:description" content="Register via link to get 20% auto rebate. Contact K to unlock extra 20% member bonus.">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,Segoe UI,Roboto,Helvetica,Arial' font-size='34' fill='%23fbbf24'%3EK%3C/text%3E%3C/svg%3E">
-  
-  <script>
-    (function(){
-      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', t);
-    })()
-  </script>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <style>
-    :root {
-      --bg: #fafafa;
-      --surface: #ffffff;
-      --surface-hover: #f5f5f5;
-      --text: #0a0a0a;
-      --text-2: #525252;
-      --text-3: #a3a3a3;
-      --border: rgba(0,0,0,0.08);
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --accent-subtle: rgba(245,158,11,0.1);
-      --success: #10b981;
-      --font: 'Space Grotesk', 'Noto Sans SC', system-ui, sans-serif;
-      --ease: cubic-bezier(0.33, 1, 0.68, 1);
-    }
-    
-    :root[data-theme="dark"] {
-      --bg: #0a0a0a;
-      --surface: #141414;
-      --surface-hover: #1a1a1a;
-      --text: #f5f5f5;
-      --text-2: #a3a3a3;
-      --text-3: #525252;
-      --border: rgba(255,255,255,0.08);
-      --accent: #fbbf24;
-      --accent-hover: #fcd34d;
-      --accent-subtle: rgba(251,191,36,0.1);
-    }
-    
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    
-    body {
-      font-family: var(--font);
-      font-size: 1rem;
-      line-height: 1.6;
-      color: var(--text);
-      background: var(--bg);
-      min-height: 100vh;
-      min-height: 100dvh;
-      -webkit-font-smoothing: antialiased;
-      -webkit-tap-highlight-color: transparent;
-    }
-    
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 24px 16px;
-      padding-bottom: env(safe-area-inset-bottom, 24px);
-    }
-    
-    /* Header */
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 32px;
-    }
-    
-    .logo {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    
-    .controls { display: flex; gap: 8px; }
-    
-    .ctrl-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      color: var(--text-2);
-      cursor: pointer;
-      transition: all 150ms var(--ease);
-      font-size: 0.875rem;
-      font-weight: 500;
-      font-family: inherit;
-    }
-    
-    .ctrl-btn:hover { background: var(--surface-hover); color: var(--text); }
-    .ctrl-btn:active { transform: scale(0.96); }
-    .ctrl-btn:focus-visible,
-    .cta:focus-visible,
-    .modal-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-    .ctrl-btn:focus { outline: none; }
-    
-    /* Hero */
-    .hero {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-    
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      background: var(--accent-subtle);
-      color: var(--accent);
-      font-size: 0.875rem;
-      font-weight: 600;
-      border-radius: 9999px;
-      margin-bottom: 16px;
-    }
-    
-    .hero h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-    
-    .hero h1 .accent { color: var(--accent); }
-    
-    .hero p {
-      color: var(--text-2);
-      font-size: 1rem;
-      max-width: 480px;
-      margin: 0 auto;
-    }
-    
-    /* Formula */
-    .formula {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 24px;
-    }
-    
-    .formula-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    
-    .formula-item { text-align: center; }
-    
-    .formula-num {
-      font-size: 1.5rem;
-      font-weight: 700;
-    }
-    
-    .formula-label {
-      font-size: 0.75rem;
-      color: var(--text-3);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    
-    .formula-op {
-      font-size: 1.25rem;
-      color: var(--text-3);
-      font-weight: 500;
-    }
-    
-    .formula-result .formula-num {
-      color: var(--accent);
-      font-size: 2rem;
-    }
-    
-    .formula-note {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 0.875rem;
-      color: var(--text-2);
-      text-align: center;
-      line-height: 1.7;
-    }
-    
-    .formula-note strong {
-      color: var(--accent);
-      font-weight: 600;
-    }
-    
-    /* Exchange Cards */
-    .exchanges {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      transition: all 200ms var(--ease);
-    }
-    
-    .card:hover {
-      border-color: var(--accent);
-    }
-    
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    
-    .card-name {
-      font-size: 1.125rem;
-      font-weight: 600;
-    }
-    
-    .card-tag {
-      font-size: 0.75rem;
-      padding: 4px 10px;
-      background: var(--accent-subtle);
-      color: var(--accent);
-      border-radius: 6px;
-      font-weight: 600;
-    }
-    
-    .card-steps {
-      font-size: 0.875rem;
-      color: var(--text-2);
-      margin-bottom: 16px;
-    }
-    
-    .card-steps ol {
-      padding-left: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    
-    .card-note {
-      font-size: 0.75rem;
-      color: var(--text-3);
-      padding: 10px 14px;
-      background: var(--bg);
-      border-radius: 8px;
-      margin-bottom: 16px;
-    }
-    
-    .cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-height: 48px;
-      padding: 12px 16px;
-      background: var(--accent);
-      color: #0a0a0a;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      text-align: center;
-      text-decoration: none;
-      border-radius: 10px;
-      transition: all 150ms var(--ease);
-      font-family: inherit;
-    }
-    
-    .cta:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-    
-    .cta:active {
-      transform: translateY(0) scale(0.98);
-    }
-    
-    /* Notice */
-    .notice {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-    }
-    /* Speed up initial render on long pages */
-    .formula, .exchanges, .notice {
-      content-visibility: auto;
-      contain-intrinsic-size: 1px 600px;
-    }
-    
-    .notice-title {
-      font-size: 0.875rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    
-    .notice-list {
-      font-size: 0.875rem;
-      color: var(--text-2);
-      padding-left: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    
-    .hl {
-      color: var(--accent);
-      font-weight: 600;
-    }
-    
-    /* Modal */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.6);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 200ms var(--ease);
-      z-index: 1000;
-    }
-    
-    .modal-bg.active {
-      opacity: 1;
-      visibility: visible;
-    }
-    
-    .modal {
-      background: var(--surface);
-      border-radius: 14px;
-      padding: 24px;
-      max-width: 360px;
-      width: 100%;
-      transform: translateY(20px) scale(0.95);
-      transition: transform 200ms var(--ease);
-    }
-    
-    .modal-bg.active .modal {
-      transform: translateY(0) scale(1);
-    }
-    
-    .modal h2 {
-      font-size: 1.125rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-    
-    .modal p {
-      font-size: 0.875rem;
-      color: var(--text-2);
-      text-align: center;
-      margin-bottom: 16px;
-    }
-    
-    .modal-steps {
-      font-size: 0.875rem;
-      color: var(--text-2);
-      margin-bottom: 20px;
-      padding: 12px;
-      background: var(--bg);
-      border-radius: 10px;
-    }
-    
-    .modal-steps ol { padding-left: 20px; }
-    
-    .modal-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-height: 48px;
-      padding: 12px;
-      background: var(--accent);
-      color: #0a0a0a;
-      font-size: 0.875rem;
-      font-weight: 600;
-      text-align: center;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      margin-bottom: 8px;
-      font-family: inherit;
-      transition: all 150ms var(--ease);
-    }
-    
-    .modal-btn:active { transform: scale(0.98); }
-    
-    .modal-btn-secondary {
-      background: transparent;
-      color: var(--text-2);
-      border: 1px solid var(--border);
-    }
-    
-    .copy-ok {
-      font-size: 0.75rem;
-      color: var(--success);
-      text-align: center;
-      margin-top: 8px;
-      opacity: 0;
-      transition: opacity 150ms;
-    }
-    
-    .copy-ok.show { opacity: 1; }
-    
-    /* Responsive */
-    @media (max-width: 480px) {
-      .hero h1 { font-size: 1.5rem; }
-      .formula-row { gap: 8px; }
-      .formula-num { font-size: 1.25rem; }
-      .formula-result .formula-num { font-size: 1.5rem; }
-    }
-    
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-08 全球大模型帕累托前沿与 90 天推演</title>
+<style>
+:root{
+  --bg:#f4f7fb; --paper:#ffffff; --ink:#0b1f3a; --ink2:#3d5270; --mute:#6b7c93;
+  --line:#d5e0ee; --navy:#143a6b; --navy2:#1e5aa8; --sky:#c9dcf2; --sky2:#e8f1fa;
+  --band:rgba(30,90,168,.12); --open:#0d2f5e; --closed:#5b8fc9;
+  --shadow:0 8px 28px rgba(11,31,58,.08);
+  --r:12px; --font:ui-sans-serif,system-ui,"Segoe UI","PingFang SC","Noto Sans SC","Hiragino Sans GB",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55}
+img,svg,table{max-width:100%}
+a{color:var(--navy2)}
+.wrap{max-width:1440px;margin:0 auto;padding:20px 24px 80px}
+.banner{background:var(--sky2);border:1px solid var(--sky);border-radius:var(--r);padding:10px 14px;font-size:13px;color:var(--ink2);margin-bottom:16px}
+h1{font-size:28px;letter-spacing:-.02em;margin:8px 0 6px;font-weight:700}
+.lede{font-size:17px;color:var(--ink);max-width:1080px;margin:0 0 18px}
+.meta{color:var(--mute);font-size:13px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:26px;letter-spacing:-.03em;color:var(--navy);line-height:1.15}
+.kpi span{color:var(--mute);font-size:12px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px;box-shadow:var(--shadow)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+label,select,input,button{font:inherit}
+select,input[type=search],input[type=text]{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;color:var(--ink)}
+button,.tab{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;color:var(--ink)}
+button.active,.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.chart-box{position:relative;overflow:auto;border:1px solid var(--line);border-radius:10px;background:linear-gradient(#fbfdff,#f4f8fc)}
+html,body{overflow-x:hidden}
+svg.main{display:block;width:100%;height:auto;min-width:0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:8px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer}
+.chip.on{background:var(--sky2);border-color:var(--navy2);color:var(--navy)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+table.data{border-collapse:collapse;min-width:1680px;width:100%;font-size:12.5px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;white-space:nowrap}
+table.data th{position:sticky;top:0;background:#eef4fb;cursor:pointer;z-index:2;color:var(--navy)}
+table.data tr.fr{background:#e7f0fa}
+table.data tr:hover{background:#f3f8fd}
+table.data td.wrapcell{white-space:normal;min-width:220px}
+.num{font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+h2{font-size:18px;margin:6px 0 10px;color:var(--navy)}
+h3{font-size:15px;margin:14px 0 8px}
+ol,ul{margin:6px 0 10px 18px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}
+.muted{color:var(--mute);font-size:12px}
+.sidebar{position:fixed;top:0;right:0;width:min(420px,100%);height:100%;background:#fff;border-left:1px solid var(--line);box-shadow:-12px 0 40px rgba(11,31,58,.12);transform:translateX(110%);transition:.2s;z-index:20;overflow:auto;padding:18px}
+.sidebar.show{transform:none}
+.tt{position:fixed;z-index:30;background:#0b1f3a;color:#fff;padding:10px 12px;border-radius:8px;font-size:12px;max-width:320px;pointer-events:none;display:none;line-height:1.45}
+.wm{position:fixed;right:18px;bottom:14px;opacity:.22;color:var(--navy);font-weight:700;letter-spacing:.12em;font-size:18px;pointer-events:none;z-index:5}
+.scorecard textarea{width:100%;min-height:52px;border:1px dashed var(--line);border-radius:8px;padding:8px}
+.fragile{outline:1px dashed var(--navy);background:var(--sky2)}
+footer{color:var(--mute);font-size:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+.check{font-size:12px;background:var(--sky2);border-radius:8px;padding:8px 10px}
+.overlay{position:fixed;inset:0;background:rgba(11,31,58,.18);z-index:19;display:none}
+.overlay.show{display:block}
+table.pred{min-width:1100px;font-size:12px}
+.tabfr{margin-top:10px;font-size:13px}
+@media(max-width:900px){
+  .wrap{padding:12px}
+  h1{font-size:22px}
+  .kpis,.grid2,.grid3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:430px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  h1{font-size:20px}
+  .lede{font-size:15px}
+  .wrap{padding:10px}
+}
+@media print{
+  .sidebar,.tt,.wm,button,.tabs,.filters,.no-print{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .panel{box-shadow:none;break-inside:avoid}
+  body{background:#fff}
+  table.data{min-width:0;font-size:10px}
+}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header class="header">
-      <div class="logo">K</div>
-      <div class="controls">
-        <button class="ctrl-btn" id="langToggle" type="button" aria-label="切换语言 / Toggle language">EN</button>
-        <button class="ctrl-btn" id="themeToggle" type="button" aria-label="切换主题 / Toggle theme">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5"/>
-            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
-          </svg>
-        </button>
-      </div>
-    </header>
-    
-    <section class="hero">
-      <div class="badge">
-        <span data-i18n="badge">会员专属</span>
-      </div>
-      <h1>
-        <span class="accent">40%</span> <span data-i18n="title">手续费返还</span>
-      </h1>
-      <p data-i18n="desc">
-        通过链接注册已经获得 20% 自动返佣，这已经是平台最高比例。想要额外的 20%？请联系 K。
-      </p>
-    </section>
-    
-    <section class="formula">
-      <div class="formula-row">
-        <div class="formula-item">
-          <div class="formula-num">20%</div>
-          <div class="formula-label" data-i18n="f_auto">自动返还</div>
-        </div>
-        <div class="formula-op">+</div>
-        <div class="formula-item">
-          <div class="formula-num">20%</div>
-          <div class="formula-label" data-i18n="f_bonus">联系 K</div>
-        </div>
-        <div class="formula-op">=</div>
-        <div class="formula-item formula-result">
-          <div class="formula-num">40%</div>
-          <div class="formula-label" data-i18n="f_total">总计</div>
-        </div>
-      </div>
-      <p class="formula-note" data-i18n="f_note">
-        通过链接注册 = <strong>20% 自动到账</strong><br>
-        想要额外 20%？注册后联系 K 发送 UID
-      </p>
-    </section>
-    
-    <section class="exchanges">
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-name">Binance</h2>
-          <span class="card-tag">20% + 20%</span>
-        </div>
-        <div class="card-steps">
-          <ol>
-            <li data-i18n="b1">点击下方链接注册（仅限新账号）</li>
-            <li data-i18n="b2">完成注册及 KYC 认证</li>
-            <li data-i18n="b3">联系 K 发送 UID → 获得额外 20%</li>
-          </ol>
-        </div>
-        <a href="https://www.maxweb.cab/join?ref=20YOURS" target="_blank" rel="noopener" class="cta" data-i18n="cta">
-          立即注册
-        </a>
-      </div>
-      
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-name">OKX</h2>
-          <span class="card-tag">20% + 20%</span>
-        </div>
-        <div class="card-steps">
-          <ol>
-            <li data-i18n="o1">点击下方链接注册（仅限新账号）</li>
-            <li data-i18n="o2">完成注册及 KYC 认证</li>
-            <li data-i18n="o3">联系 K → 调整返佣比例获得额外 20%</li>
-          </ol>
-        </div>
-        <div class="card-note" data-i18n="o_note">
-          ⚠️ 请在浏览器中打开，不要在微信内打开
-        </div>
-        <a href="https://www.oyicn.link/ul/6CngT5?channelId=7746860" target="_blank" rel="noopener" class="cta okx-link" data-i18n="cta">
-          立即注册
-        </a>
-      </div>
-    </section>
-    
-    <section class="notice">
-      <h3 class="notice-title">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M12 16v-4M12 8h.01"/>
-        </svg>
-        <span data-i18n="n_title">注意事项</span>
-      </h3>
-      <ul class="notice-list">
-        <li data-i18n="n1">必须是<span class="hl">全新账号</span>才能享受</li>
-        <li data-i18n="n2">新注册意味着全新 KYC，不是把以前的账号注销后用相同身份重新注册</li>
-        <li data-i18n="n3">如需使用已有 KYC 进行新注册，请<span class="hl">联系 K</span> 协助处理</li>
-      </ul>
-    </section>
+<div class="wm">口罩哥 KZG</div>
+<div class="tt" id="tt"></div>
+<div class="overlay" id="overlay"></div>
+<aside class="sidebar" id="side"></aside>
+<div class="wrap">
+  <div class="banner">数据截止 2026-08-26（执行日）。三轮检索：第1轮盘点在售清单（官网+OpenRouter 目录）；第2轮核价核分（Anthropic / OpenAI / xAI / DeepSeek 中英定价页 / 阿里云百炼 / Kimi 官网 / Z.ai / Google Cloud + Artificial Analysis + HuggingFace 模型卡）；第3轮补近 30 天事件（Sol 8/21 降价、Grok 4.6 8/12、Gemini 3.7 Flash 8/13、GLM-5.3 8/14、Qwen3.8-Max 权重 8/12 但≠API、DeepSeek 8/16 高峰价、静默降智工单）。争议并列双源并取更保守值（价取更高、分取更低）。无法核实者显式标推算或留空。GPQA 已近饱和，若模型同时有 AA 分则 GPQA 对推理维的贡献不超过 AA 换算分 +8。</div>
+  <h1>当前主流模型的帕累托最优格局，叠加 90 天演化</h1>
+  <p class="lede"><b>总判断：</b>能力顶点仍是 Claude Opus 5，但性价比前沿已被撕裂——低价端由 GPT-5.6 Luna 与 Gemini 3.7 Flash 占据，中价旗舰由 Grok 4.6 以 $2/$6 咬住 AA≈60，开源能力已贴到 Kimi K3（AA 60），开源却不再自动等于更便宜。未来 90 天最大确定性冲击是 11/21 Sol 促销到期与 9/29 OpenAI DevDay，而不是“开源全面反超”。</p>
+  <p class="meta">生成日期 2026-08-26 · 预测锚点 2026-11-24（+90 天）· 币种 USD / 百万 token · 输入:输出 = 3:1 · <span id="nmeta">池内模型 · 信源</span></p>
+  <div class="kpis">
+    <div class="kpi"><b id="k1">—</b><span>全量成本-能力前沿点数</span></div>
+    <div class="kpi"><b id="k2">—</b><span>同能力（约 52 分）闭源/开源价差倍数</span></div>
+    <div class="kpi"><b id="k3">—</b><span>智能通缩月率（低价端，12 个月）</span></div>
+    <div class="kpi"><b id="k4">—</b><span>性价比黑洞观察名单条数</span></div>
   </div>
-  
-  <div class="modal-bg" id="modal">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
-      <h2 id="modalTitle" data-i18n="m_title">请在浏览器中打开</h2>
-      <p id="modalDesc" data-i18n="m_desc">微信内置浏览器可能无法正常打开外部链接。</p>
-      <div class="modal-steps">
-        <ol>
-          <li data-i18n="m1">点击右上角「...」</li>
-          <li data-i18n="m2">选择「在浏览器中打开」</li>
-          <li data-i18n="m3">或复制下方链接</li>
-        </ol>
-      </div>
-      <button class="modal-btn" id="copyBtn" type="button" data-i18n="m_copy">复制链接</button>
-      <button class="modal-btn modal-btn-secondary" id="closeBtn" type="button" data-i18n="m_close">关闭</button>
-      <div class="copy-ok" id="copyOk" data-i18n="m_copied">链接已复制！</div>
+  <div class="panel">
+    <div class="row no-print">
+      <input id="q" type="search" placeholder="搜索模型 / 厂商" style="min-width:180px">
+      <select id="openf"><option value="all">开源+闭源</option><option value="open">仅开源</option><option value="closed">仅闭源</option></select>
+      <select id="pricef"><option value="all">全部价位</option><option value="p1">&lt; $1</option><option value="p2">$1–5</option><option value="p3">$5–15</option><option value="p4">≥ $15</option></select>
+      <button id="axis" class="active">切换线性轴</button>
+      <span class="muted" id="nrow"></span>
+    </div>
+    <div class="tabs no-print">
+      <button class="tab active" data-tab="all">全量前沿</button>
+      <button class="tab" data-tab="open">开源前沿</button>
+      <button class="tab" data-tab="lat">能力-延迟</button>
+      <button class="tab" data-tab="code">代码</button>
+      <button class="tab" data-tab="math">数学/推理</button>
+      <button class="tab" data-tab="long">长文</button>
+      <button class="tab" data-tab="mm">多模态</button>
+      <button class="tab" data-tab="agent">Agent</button>
+    </div>
+    <div class="filters no-print" id="vchips"></div>
+    <div class="chart-box"><svg class="main" id="chart" width="1100" height="560" role="img" aria-label="帕累托散点图"></svg></div>
+    <div class="legend">
+      <span><i class="sw" style="background:#0d2f5e"></i>开源（深蓝）</span>
+      <span><i class="sw" style="background:#5b8fc9"></i>闭源（浅蓝）</span>
+      <span>● 实心=当前 · ○ 空心=90 天基线预测 · 虚线=位移</span>
+      <span>点面积=上下文长度 · 折线+色带=当前前沿 · 非前沿降透明</span>
+    </div>
+    <p class="tabfr" id="tabfr"></p>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h2>全量前沿点（成本-能力）</h2>
+      <ol id="frlist"></ol>
+      <h2>开源独立前沿</h2>
+      <ol id="oflist"></ol>
+    </div>
+    <div class="panel">
+      <h2>过去 12 个月低价前沿推移</h2>
+      <p class="muted">纵轴为同能力带（约 AA 50）代表成本，对数。2025-08→2026-08：$4.80→$0.45，约 9.4%/月。数字为推算锚，非逐日成交价。</p>
+      <svg id="spark" width="320" height="90"></svg>
     </div>
   </div>
-  
-  <script>
-    const i18n = {
-      zh: {
-        badge: '会员专属',
-        title: '手续费返还',
-        desc: '通过链接注册已经获得 20% 自动返佣，这已经是平台最高比例。想要额外的 20%？请联系 K。',
-        f_auto: '自动返还',
-        f_bonus: '联系 K',
-        f_total: '总计',
-        f_note: '通过链接注册 = <strong>20% 自动到账</strong><br>想要额外 20%？注册后联系 K 发送 UID',
-        b1: '点击下方链接注册（仅限新账号）',
-        b2: '完成注册及 KYC 认证',
-        b3: '联系 K 发送 UID → 获得额外 20%',
-        o1: '点击下方链接注册（仅限新账号）',
-        o2: '完成注册及 KYC 认证',
-        o3: '联系 K → 调整返佣比例获得额外 20%',
-        o_note: '⚠️ 请在浏览器中打开，不要在微信内打开',
-        cta: '立即注册',
-        n_title: '注意事项',
-        n1: '必须是<span class="hl">全新账号</span>才能享受',
-        n2: '新注册意味着全新 KYC，不是把以前的账号注销后用相同身份重新注册',
-        n3: '如需使用已有 KYC 进行新注册，请<span class="hl">联系 K</span> 协助处理',
-        m_title: '请在浏览器中打开',
-        m_desc: '微信内置浏览器可能无法正常打开外部链接。',
-        m1: '点击右上角「...」',
-        m2: '选择「在浏览器中打开」',
-        m3: '或复制下方链接',
-        m_copy: '复制链接',
-        m_close: '关闭',
-        m_copied: '链接已复制！'
-      },
-      en: {
-        badge: 'Member Exclusive',
-        title: 'Commission Rebate',
-        desc: 'Register via link to get 20% auto rebate — the maximum platform allows. Want an extra 20%? Contact K.',
-        f_auto: 'Auto Rebate',
-        f_bonus: 'Contact K',
-        f_total: 'Total',
-        f_note: 'Register via link = <strong>20% auto rebate</strong><br>Want extra 20%? Contact K with your UID',
-        b1: 'Register via link below (new account only)',
-        b2: 'Complete registration & KYC',
-        b3: 'Contact K with UID → Get extra 20%',
-        o1: 'Register via link below (new account only)',
-        o2: 'Complete registration & KYC',
-        o3: 'Contact K → Adjust ratio for extra 20%',
-        o_note: '⚠️ Open in browser, not WeChat',
-        cta: 'Register Now',
-        n_title: 'Important',
-        n1: 'Must be a <span class="hl">new account</span>',
-        n2: 'New registration means fresh KYC, not re-registering with same identity',
-        n3: 'Need to use existing KYC? <span class="hl">Contact K</span> for help',
-        m_title: 'Open in Browser',
-        m_desc: 'WeChat browser may not open external links properly.',
-        m1: 'Tap "..." in top right',
-        m2: 'Select "Open in Browser"',
-        m3: 'Or copy link below',
-        m_copy: 'Copy Link',
-        m_close: 'Close',
-        m_copied: 'Copied!'
-      }
+  <div class="panel">
+    <h2>全量数据表</h2>
+    <p class="muted">默认按能力分降序。前沿行浅蓝底。表头可点排序。横向滚动不裁字。点击行打开详情。</p>
+    <div class="table-wrap">
+      <table class="data" id="tbl">
+        <thead><tr>
+          <th data-k="name">模型</th><th data-k="vendor">厂商</th><th data-k="tier">档位</th><th data-k="open">开源</th>
+          <th data-k="score">能力分</th><th data-k="cost">综合成本</th><th data-k="price_in">输入</th><th data-k="price_out">输出</th>
+          <th data-k="ctx">上下文</th><th data-k="reasoning">推理</th><th>许可</th><th>参数量</th><th data-k="vram">显存</th>
+          <th data-k="ttft">TTFT</th><th data-k="tps">吞吐</th><th data-k="aa">AA</th><th data-k="arena">Elo</th>
+          <th data-k="gpqa">GPQA</th><th data-k="swe">SWE</th><th data-k="swe_pro">SWE Pro</th><th data-k="aime">AIME</th>
+          <th data-k="mmlu">MMLU</th><th data-k="hle">HLE</th><th>前沿</th><th data-k="daysOn">天数</th><th>定位</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>各任务域前沿</h2>
+    <p class="muted">横轴除延迟前沿外均为 3:1 综合成本。纵轴为该任务维 0–100。统治区间是该点在横轴上无可替代的区段。</p>
+    <div id="dombox"></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h2>被支配最严重的性价比黑洞</h2><ol id="holes"></ol></div>
+    <div class="panel"><h2>每分能力的美元成本（越低越好）</h2><ol id="cpp"></ol></div>
+  </div>
+  <div class="panel">
+    <h2>开源 vs 闭源差距与智能通缩</h2>
+    <p>同能力分约 52：闭源侧常落到 Gemini 3.7 Flash / GPT-5.6 Luna，开源侧落到 DeepSeek V4-Flash 高峰价或 Qwen3.8 27B。若开源取高峰价 Flash（$0.66）而闭源取 Luna（$0.45），<b>闭源反而更便宜</b>——这与“开源必平价”主流叙事相反。开源能力前沿 Kimi K3（60 分，$6.00）对闭源 Opus 5（约 61–63 分，$10.00）价差约 1.7 倍，能力差约 1–3 分。</p>
+    <p>追平月数：以过去 8 个月开源 AA 从约 40 升至 60（约 2.5 分/月）外推，追 3 分约 1.2 个月；保守按末段减速取 <b>4 个月</b>。价格追平更慢，因为 K3 API 并不便宜。</p>
+    <p>智能通缩月率：低价端同能力代表成本 12 个月从 $4.80 降至 $0.45，复合约 <b>9.4%/月</b>（(0.45/4.80)^(1/12)-1）。旗舰端 Opus 4 $15/$75 → Opus 5 $5/$25，约 14 个月降 67%，约 <b>7.5%/月</b>。推演底座取低价端 9.4%、旗舰端 7.5%，保守情景减半。</p>
+  </div>
+  <div class="panel">
+    <h2>未来 90 天确定性事件日历</h2>
+    <ul>
+      <li>2026-08-28 — GLM-5.3 权重预告开源日（发布后约两周；2026-08-26 HuggingFace 仍 401）。</li>
+      <li>2026-08-31 — 原 Sonnet 5 引入价到期日；官网已宣布 <b>不涨价</b>，$2/$10 即标准档。</li>
+      <li>2026-09-29 — OpenAI DevDay，旧金山。高确定性产品发布窗。</li>
+      <li>2026-10 — 科技巨头 Q3 财报季（微软 / Alphabet / Meta），资本开支与推理需求信号。</li>
+      <li>2026-11-21 — GPT-5.6 Sol 促销价 $4/$20 到期下限。</li>
+      <li>2026-12-31 — Gemini 3.7/3.6 Flash 引入价到期（在 90 天窗外，但阴影已在）。</li>
+      <li>已发生：Qwen3.8-Max 权重 8/12 已可下载，但与 API 不是同一产物。已预告未兑现：Gemini 3.5 Pro。</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2>三档情景（至 2026-11-24）</h2>
+    <div class="grid3">
+      <div class="card"><h3>保守</h3><p>Sol 回到 $5/$30；无新旗舰；Flash 引入价仍在；开源 +0.5 分。前沿下移约 4%，略变陡（低价端继续打，旗舰端不动）。</p></div>
+      <div class="card"><h3>基线</h3><p>DevDay 出中端升级；Sol 促销部分延续但旗舰均价仍升；Grok/Opus 各 +1 分；低价端再降 8%。整条前沿下移约 10%，斜率变陡。</p></div>
+      <div class="card"><h3>激进</h3><p>DevDay 新旗舰 AA≥64 且 ≤$3/$15；DeepSeek 取消高峰溢价；K3 降到 $1.5/$6。前沿下移 18–25%，中段变平。</p></div>
+    </div>
+    <p class="muted">逐点位移已画在图中空心点（基线）。价格轴分量=综合成本相对变化；能力轴分量=能力分加减点。每条含概率与失效条件。</p>
+    <h3>全量前沿逐点 90 天预测</h3>
+    <div class="table-wrap">
+      <table class="data pred" id="predtbl">
+        <thead><tr>
+          <th>模型</th><th>当前成本</th><th>当前能力</th>
+          <th>保守成本</th><th>保守能力</th>
+          <th>基线成本</th><th>基线能力</th>
+          <th>激进成本</th><th>激进能力</th>
+          <th>价格轴</th><th>能力轴</th><th>概率</th><th>触发事件</th><th>失效条件</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="joinleave"></div>
+  </div>
+  <div class="panel">
+    <h2>五条核心判断</h2>
+    <ol>
+      <li><b>反主流：</b>开源不再等于更便宜。论据：Luna $0.20/$1.20、Flash 引入 $0.75/$3.75 低于 DeepSeek 高峰价。观察：DeepSeek 是否取消高峰、Luna 是否缩量。</li>
+      <li><b>反主流：</b>能力冠军不是帕累托冠军。论据：Opus 5 AA 63 但 $10 综合成本，Grok 4.6 以约 $3 拿到 59–61。观察：Arena 编码投票与 AA 是否继续分裂。</li>
+      <li>Fable 5 相对 Opus 5 是高价近邻，SWE Pro 仅 +0.8 分却双倍价，且部分跑分含 4.8 回退。观察：Fable 是否降到 $5 档。</li>
+      <li>静默降智是 8 月消费侧主风险，不是评测侧。论据：ChatGPT Plus 路由到 5.5-mini 的网络载荷证据。观察：API 侧 <code>model</code> 字段是否与账单一致。</li>
+      <li>Gemini 3.5 Pro 缺席使 Google 用 Flash 打编码性价比，而不是用 Pro 打顶点。观察：90 天内 3.5 Pro 是否 GA。</li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h2>三个可能掀翻前沿的外生变量</h2>
+    <ol>
+      <li>算力管制 / 出口限制改变中文开源可部署性与托管溢价。</li>
+      <li>许可变更：Kimi K3 商业条款、Llama 社区许可、Qwen3.8-Max 营收门槛许可证突然收紧。</li>
+      <li>突然提价：Sol 促销结束、Flash 引入价提前取消、DeepSeek 高峰价再上调。</li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h2>决策层三场景</h2>
+    <div class="grid3">
+      <div class="card"><h3>高频低成本批处理</h3><p><b>首选 GPT-5.6 Luna</b>（$0.20/$1.20，1M 上下文，AA medium 39 / max 52）。<b>备选 Gemini 3.5 Flash-Lite 或 Qwen3.7-Flash</b>。理由：闭源小杯已打穿开源高峰价；Qwen Flash 更便宜但缺权威分。</p></div>
+      <div class="card"><h3>复杂 agent 长链</h3><p><b>首选 Claude Opus 5</b>（Agentic 55.3，WebDev 1702.9）。<b>备选 Grok 4.6</b>（更少轮次、$2/$6）或 Kimi K3（开源可控）。理由：长链失败成本高于 token 账单。</p></div>
+      <div class="card"><h3>本地私有部署</h3><p><b>首选 DeepSeek V4-Flash 0731</b>（MIT，13B 激活，约 80GB 量化）。<b>备选 GLM-5.2（MIT 744B）或 Qwen3.8 27B / Inkling Small</b>。不要把 K3 当默认本地方案（1.56TB）。</p></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>权重、算法与敏感性</h2>
+    <p id="alg"></p>
+    <ul id="sens"></ul>
+  </div>
+  <div class="panel scorecard">
+    <h2>可证伪记分卡（90 天后回填）</h2>
+    <p class="muted">每条预测留空，供 2026-11-24 填写实际值。</p>
+    <p>1. Sol 标准档是否仍为 $4/$20？ 实际：<textarea placeholder="回填"></textarea></p>
+    <p>2. 全量前沿是否仍含 Grok 4.6 与 Luna？ 实际：<textarea placeholder="回填"></textarea></p>
+    <p>3. Kimi K3 是否把闭源 AA 差缩小到 ≤1 分？ 实际：<textarea placeholder="回填"></textarea></p>
+    <p>4. Gemini 3.5 Pro 是否 GA？ 实际：<textarea placeholder="回填"></textarea></p>
+    <p>5. GLM-5.3 权重是否按预告于 8/28 前后可下载？Qwen3.8-Max API 与 HF 权重是否仍被混用？ 实际：<textarea placeholder="回填"></textarea></p>
+    <p>6. 低价端综合成本是否再降 ≥8%？ 实际：<textarea placeholder="回填"></textarea></p>
+  </div>
+  <div class="panel">
+    <h2>信源（<span id="nsrc">—</span>）</h2>
+    <ol id="srcbox"></ol>
+  </div>
+  <div class="check" id="check">自检中…</div>
+  <footer>
+    生成日期 2026-08-26 · 数据截止 2026-08-26 · 预测锚点 2026-11-24。<br>
+    免责声明：本页供研究与采购决策参考，不是投资建议。基准依赖特定 harness 与努力档，分数不可跨实验室直接加减。促销价、高峰价、长上下文翻倍价会使真实账单偏离标准档。消费端静默路由会使“名义旗舰”不等于账单模型。缺失分数留空，禁止把空值当 0。显存与部分多模态分为推算。
+  </footer>
+</div>
+<script>
+const MODELS = [{"id": "gpt-5.6-sol", "name": "GPT-5.6 Sol", "vendor": "OpenAI", "tier": "旗舰", "open": false, "license": "专有 API", "released": "2026-07-09", "params": null, "vram": null, "ctx": 1050000, "reasoning": true, "price_in": 4.0, "price_out": 20.0, "price_flag": "promo", "price_note": "官网标准档现列为 $4/$20，促销至少至 2026-11-21；此前标准档 $5/$30。双源：developers.openai.com 定价页与 8/21 公告。图表取现列标准档 $4/$20，不用批量/缓存/Fast。", "ttft": 4.76, "tps": 72, "aa": 56, "aa_effort": "medium 默认", "aa_max": 61, "arena": 1482.8, "gpqa": 94.1, "swe": null, "swe_pro": 64.6, "aime": null, "mmlu": null, "hle": 47.2, "tb21": 88.8, "agentic": 54.0, "mm": 70, "vision": true, "video": false, "sources": ["openai-pricing", "openai-gpt56", "aa-lb", "felloai", "mungomash", "qwen-card"], "frontier_since": "2026-08-21", "pos": "最适合要 OpenAI 生态与最难数理的团队；护城河是 Codex/工具链与生物学向评测；最可能被 Grok 4.6 价格带与 DevDay 新旗舰替代。", "pred_b_px": -0.12, "pred_b_py": 1.5, "pred_a_px": -0.35, "pred_a_py": 4.0, "pred_c_px": 0.25, "pred_c_py": 0.5, "pred_p": 62, "pred_event": "DevDay 2026-09-29 与促销到期 2026-11-21", "pred_fail": "促销提前永久化或 Sol 被同价新旗舰替换"}, {"id": "gpt-5.6-terra", "name": "GPT-5.6 Terra", "vendor": "OpenAI", "tier": "中端", "open": false, "license": "专有 API", "released": "2026-07-09", "params": null, "vram": null, "ctx": 1050000, "reasoning": true, "price_in": 2.0, "price_out": 12.0, "price_flag": "std", "price_note": "7/30 从 $2.50/$15 下调。官网短上下文标准档 $2/$12。", "ttft": 1.8, "tps": 107, "aa": 47, "aa_effort": "medium 默认", "aa_max": 57, "arena": null, "gpqa": 92.9, "swe": null, "swe_pro": 63.4, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 65, "vision": true, "video": false, "sources": ["openai-pricing", "aa-lb", "mungomash"], "frontier_since": null, "pos": "ChatGPT 默认均衡档；护城河是分发与产品集成；最可能被 Gemini 3.7 Flash 同能力更低价替代。", "pred_b_px": -0.1, "pred_b_py": 1.0, "pred_a_px": -0.25, "pred_a_py": 2.5, "pred_c_px": 0.0, "pred_c_py": 0.3, "pred_p": 55, "pred_event": "DevDay 中端改价", "pred_fail": "Terra 被新中杯同价取代"}, {"id": "gpt-5.6-luna", "name": "GPT-5.6 Luna", "vendor": "OpenAI", "tier": "小杯", "open": false, "license": "专有 API", "released": "2026-07-09", "params": null, "vram": null, "ctx": 1050000, "reasoning": true, "price_in": 0.2, "price_out": 1.2, "price_flag": "std", "price_note": "7/30 从 $1/$6 下调 80%。官网 $0.20/$1.20。闭源低价端现由 Luna 占据，与开源叙事相反。", "ttft": 2.3, "tps": 130, "aa": 39, "aa_effort": "medium 默认", "aa_max": 52, "arena": null, "gpqa": 92.3, "swe": null, "swe_pro": 62.7, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 55, "vision": true, "video": false, "sources": ["openai-pricing", "aa-lb", "felloai"], "frontier_since": "2026-07-30", "pos": "高频批处理首选闭源小杯；护城河是 1M 上下文+低价；最可能被 Qwen3.7-Flash 或 DeepSeek 非高峰价再次击穿。", "pred_b_px": -0.08, "pred_b_py": 1.5, "pred_a_px": -0.2, "pred_a_py": 3.0, "pred_c_px": 0.05, "pred_c_py": 0.5, "pred_p": 58, "pred_event": "开源小杯再降价", "pred_fail": "Luna 默默缩量或路由到更弱模型"}, {"id": "gpt-5.5-instant", "name": "GPT-5.5 Instant", "vendor": "OpenAI", "tier": "中端", "open": false, "license": "专有 API", "released": "2026-04-23", "params": null, "vram": null, "ctx": 400000, "reasoning": false, "price_in": 5.0, "price_out": 30.0, "price_flag": "std", "price_note": "scriptbyai 与 OpenRouter 均列 gpt-5.5 $5/$30。相对 Terra 同级更贵，疑似性价比黑洞。", "ttft": 1.08, "tps": 149, "aa": 29, "aa_effort": "instant", "aa_max": 29, "arena": null, "gpqa": 93.6, "swe": null, "swe_pro": 59.4, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 60, "vision": true, "video": false, "sources": ["scriptbyai", "aa-lb", "mungomash"], "frontier_since": null, "pos": "幻觉敏感日常对话的遗留档；几乎被 Terra/Luna 全面支配；替代路径是立即迁 Terra。", "pred_b_px": 0.0, "pred_b_py": -0.5, "pred_a_px": -0.15, "pred_a_py": 0.0, "pred_c_px": 0.0, "pred_c_py": -1.0, "pred_p": 70, "pred_event": "停售或并入 5.6 家族", "pred_fail": "5.5 突然大幅降价"}, {"id": "gpt-5-nano", "name": "GPT-5 Nano", "vendor": "OpenAI", "tier": "长尾小模型", "open": false, "license": "专有 API", "released": "2025-08-07", "params": null, "vram": null, "ctx": 400000, "reasoning": false, "price_in": 0.05, "price_out": 0.4, "price_flag": "std", "price_note": "scriptbyai 列 gpt-5-nano $0.05/$0.40。AA 当前表无独立行，能力分按缺失维重分配，标为不完整。", "ttft": 0.6, "tps": 180, "aa": null, "aa_effort": null, "aa_max": null, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 30, "vision": true, "video": false, "incomplete": true, "sources": ["scriptbyai"], "frontier_since": null, "pos": "极低价分类/抽取；能力锚缺失故不进入能力榜前列；可能被 Ministral 3B / Gemma 免费层替代。", "pred_b_px": -0.05, "pred_b_py": 0.0, "pred_a_px": -0.1, "pred_a_py": 0.5, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 50, "pred_event": "停售 nano 线", "pred_fail": "官方补齐跑分并证明仍在低价前沿"}, {"id": "gpt-oss-120b", "name": "gpt-oss-120B", "vendor": "OpenAI", "tier": "开源权重", "open": true, "license": "OpenAI OSS 许可", "released": "2025-08-05", "params": "120B", "vram": 80, "ctx": 131000, "reasoning": true, "price_in": 0.15, "price_out": 0.6, "price_flag": "agg", "price_note": "托管价取 OpenRouter/第三方聚合保守值区间；非 OpenAI 官方托管价。AA high=24。", "ttft": 0.83, "tps": 174, "aa": 24, "aa_effort": "high", "aa_max": 24, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 20, "vision": false, "video": false, "sources": ["aa-lb", "openrouter"], "frontier_since": null, "pos": "可自托管的 OpenAI 风格权重；能力远低于闭源小杯；本地合规备选。", "pred_b_px": -0.05, "pred_b_py": 0.5, "pred_a_px": -0.15, "pred_a_py": 1.5, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 40, "pred_event": "新 oss 权重", "pred_fail": "许可收紧"}, {"id": "claude-fable-5", "name": "Claude Fable 5", "vendor": "Anthropic", "tier": "旗舰", "open": false, "license": "专有 API", "released": "2026-06-09", "params": null, "vram": null, "ctx": 1000000, "reasoning": true, "price_in": 10.0, "price_out": 50.0, "price_flag": "std", "price_note": "官网 $10/$50。Fable 部分跑分含 Opus 4.8 安全回退（Terminal-Bench 2.1 约 20.9% 回退）。", "ttft": 96.5, "tps": 72, "aa": 62, "aa_effort": "max+回退", "aa_max": 62, "arena": 1508.6, "gpqa": 92.6, "swe": 95.0, "swe_pro": 80.0, "aime": null, "mmlu": null, "hle": 53.3, "tb21": 84.3, "agentic": 52.8, "mm": 85, "vision": true, "video": false, "sources": ["anthropic-pricing", "anthropic-overview", "aa-lb", "felloai", "jessemoraga", "mungomash"], "frontier_since": "2026-06-09", "pos": "写作与最高能力上限；护城河是 Arena 文本与 HLE；最可能被 Opus 5 同能力一半价格持续侵蚀。", "pred_b_px": -0.05, "pred_b_py": 0.8, "pred_a_px": -0.2, "pred_a_py": 1.5, "pred_c_px": 0.0, "pred_c_py": 0.3, "pred_p": 48, "pred_event": "Mythos 开量或 Fable 降价", "pred_fail": "Fable 降到 Opus 同价"}, {"id": "claude-opus-5", "name": "Claude Opus 5", "vendor": "Anthropic", "tier": "旗舰", "open": false, "license": "专有 API", "released": "2026-07-24", "params": null, "vram": null, "ctx": 1000000, "reasoning": true, "price_in": 5.0, "price_out": 25.0, "price_flag": "std", "price_note": "官网 $5/$25，与 Opus 4.8 同价。Fast 模式双倍价，本图不用 Fast。", "ttft": 18.95, "tps": 62, "aa": 61, "aa_effort": "high 默认", "aa_max": 63, "arena": null, "gpqa": null, "swe": 96.0, "swe_pro": 79.2, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": 55.3, "mm": 80, "vision": true, "video": false, "arena_webdev": 1702.9, "sources": ["anthropic-pricing", "anthropic-overview", "aa-lb", "jessemoraga", "felloai"], "frontier_since": "2026-07-24", "pos": "复杂 agent 长链首选；护城河是 Agentic Index 与 WebDev 投票；最可能被 Grok 4.6 半价半轮次或 DevDay 新模型替代。", "pred_b_px": -0.08, "pred_b_py": 1.0, "pred_a_px": -0.25, "pred_a_py": 2.0, "pred_c_px": 0.0, "pred_c_py": 0.4, "pred_p": 60, "pred_event": "Anthropic 秋季发布", "pred_fail": "Opus 5 被独立复现打回 AA<58"}, {"id": "claude-sonnet-5", "name": "Claude Sonnet 5", "vendor": "Anthropic", "tier": "中端", "open": false, "license": "专有 API", "released": "2026-06-30", "params": null, "vram": null, "ctx": 1000000, "reasoning": true, "price_in": 2.0, "price_out": 10.0, "price_flag": "std", "price_note": "官网现列 $2/$10，并写明原定 9/1 涨至 $3/$15 已取消，现价即标准档。第三方仍有 $3/$15 过时转述，取官网。", "ttft": 2.79, "tps": 76, "aa": 43, "aa_effort": "non-reasoning 对照", "aa_max": 55, "arena": 1479, "gpqa": null, "swe": 85.2, "swe_pro": 63.2, "aime": null, "mmlu": null, "hle": null, "tb21": 80.4, "agentic": null, "mm": 75, "vision": true, "video": false, "sources": ["anthropic-pricing", "aa-lb", "jessemoraga", "swfte"], "frontier_since": null, "pos": "Claude 日常中杯；护城河是 1M 上下文与产品默认；最可能被 Gemini 3.7 Flash 一半价格追上。", "pred_b_px": -0.05, "pred_b_py": 1.2, "pred_a_px": -0.15, "pred_a_py": 2.5, "pred_c_px": 0.0, "pred_c_py": 0.4, "pred_p": 52, "pred_event": "Sonnet 5.x", "pred_fail": "涨价政策反转"}, {"id": "claude-haiku-4.5", "name": "Claude Haiku 4.5", "vendor": "Anthropic", "tier": "小杯", "open": false, "license": "专有 API", "released": "2025-10-15", "params": null, "vram": null, "ctx": 200000, "reasoning": true, "price_in": 1.0, "price_out": 5.0, "price_flag": "std", "price_note": "官网 $1/$5。AA 约 30，已被 Luna/Flash-Lite 价格能力双杀风险。", "ttft": 0.77, "tps": 118, "aa": 30, "aa_effort": "extended", "aa_max": 30, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 50, "vision": true, "video": false, "sources": ["anthropic-pricing", "aa-lb"], "frontier_since": null, "pos": "低延迟子代理；护城河是品牌与工具调用稳定性；最可能被 Gemini 3.5 Flash-Lite 替代。", "pred_b_px": -0.1, "pred_b_py": 0.5, "pred_a_px": -0.2, "pred_a_py": 1.5, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 45, "pred_event": "Haiku 5", "pred_fail": "停售 4.5"}, {"id": "claude-opus-4.8", "name": "Claude Opus 4.8", "vendor": "Anthropic", "tier": "旗舰", "open": false, "license": "专有 API", "released": "2026-05-01", "params": null, "vram": null, "ctx": 1000000, "reasoning": true, "price_in": 5.0, "price_out": 25.0, "price_flag": "std", "price_note": "与 Opus 5 同价。能力被 Opus 5 支配，典型黑洞。", "ttft": 5.0, "tps": 72, "aa": null, "aa_effort": null, "aa_max": null, "arena": 1512, "gpqa": 92.0, "swe": 88.6, "swe_pro": 69.2, "aime": null, "mmlu": null, "hle": 49.8, "tb21": 82.7, "agentic": null, "mm": 75, "vision": true, "video": false, "incomplete": true, "sources": ["anthropic-pricing", "jessemoraga", "swfte"], "frontier_since": null, "pos": "上一代旗舰，同价更弱；应迁 Opus 5。", "pred_b_px": 0.0, "pred_b_py": -0.3, "pred_a_px": -0.1, "pred_a_py": 0.0, "pred_c_px": 0.0, "pred_c_py": -1.0, "pred_p": 75, "pred_event": "退役", "pred_fail": "4.8 单独降价"}, {"id": "gemini-3.1-pro", "name": "Gemini 3.1 Pro", "vendor": "Google", "tier": "旗舰", "open": false, "license": "专有 API", "released": "2026-02-01", "params": null, "vram": null, "ctx": 1050000, "reasoning": true, "price_in": 2.0, "price_out": 12.0, "price_flag": "std", "price_note": "官网 ≤200K 为 $2/$12，>200K 为 $4/$18。本图取标准短上下文档。3.5 Pro 仍未发布。", "ttft": 28.28, "tps": 118, "aa": 48, "aa_effort": "preview", "aa_max": 48, "arena": 1500, "gpqa": 94.3, "swe": null, "swe_pro": 54.2, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 90, "vision": true, "video": true, "sources": ["google-gemini3", "aa-lb", "felloai", "mungomash"], "frontier_since": null, "pos": "研究/搜索接地与多模态；护城河是 Search+视频；最可能被迟到的 3.5 Pro 或 3.7 Flash 编码线替代。", "pred_b_px": -0.05, "pred_b_py": 2.0, "pred_a_px": -0.15, "pred_a_py": 6.0, "pred_c_px": 0.0, "pred_c_py": 0.5, "pred_p": 42, "pred_event": "Gemini 3.5 Pro 若在 90 天落地", "pred_fail": "3.5 Pro 再跳票且 3.1 停更"}, {"id": "gemini-3.7-flash", "name": "Gemini 3.7 Flash", "vendor": "Google", "tier": "中端", "open": false, "license": "专有 API", "released": "2026-08-13", "params": null, "vram": null, "ctx": 1048576, "reasoning": true, "price_in": 0.75, "price_out": 3.75, "price_flag": "intro", "price_note": "Google Cloud 文档：引入价 $0.75/$3.75 至 2026-12-31，其后标准 $1.50/$7.50。OpenRouter 更低 $0.375/$1.875，取官网更高引入价。", "ttft": 5.88, "tps": 390, "aa": 53, "aa_effort": "medium", "aa_max": 56, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": 47.9, "tb21": 85.8, "agentic": null, "mm": 88, "vision": true, "video": true, "sources": ["gcp-agent-pricing", "aa-lb", "felloai", "google-37-docs"], "frontier_since": "2026-08-13", "pos": "速度-能力帕累托点；护城河是 385+ tok/s 与引入价；最可能被 1/1/2027 恢复原价后跌出前沿。", "pred_b_px": 0.0, "pred_b_py": 1.5, "pred_a_px": -0.1, "pred_a_py": 3.0, "pred_c_px": 0.7, "pred_c_py": 0.5, "pred_p": 64, "pred_event": "引入价是否提前结束", "pred_fail": "引入价在 90 天内取消"}, {"id": "gemini-3.6-flash", "name": "Gemini 3.6 Flash", "vendor": "Google", "tier": "中端", "open": false, "license": "专有 API", "released": "2026-07-21", "params": null, "vram": null, "ctx": 1048576, "reasoning": true, "price_in": 1.5, "price_out": 7.5, "price_flag": "std-conservative", "price_note": "争议：ai.google.dev 标准档仍列 $1.50/$7.50；Cloud 引入档写 3.6 与 3.7 同为 $0.75/$3.75。取更保守（更高）官网标准档。", "ttft": 17.42, "tps": 210, "aa": 52, "aa_effort": "default", "aa_max": 52, "arena": null, "gpqa": null, "swe": null, "swe_pro": 58.7, "aime": null, "mmlu": null, "hle": null, "tb21": 78.0, "agentic": null, "mm": 85, "vision": true, "video": true, "sources": ["google-dev-pricing", "gcp-agent-pricing", "aa-lb"], "frontier_since": null, "pos": "免费 Gemini 应用仍在用的档；API 上被 3.7 同价或更廉支配。", "pred_b_px": -0.15, "pred_b_py": 0.2, "pred_a_px": -0.3, "pred_a_py": 0.5, "pred_c_px": 0.0, "pred_c_py": -0.5, "pred_p": 55, "pred_event": "并入 3.7 引入价", "pred_fail": "3.6 单独成为免费 API 主力"}, {"id": "gemini-3.5-flash-lite", "name": "Gemini 3.5 Flash-Lite", "vendor": "Google", "tier": "小杯", "open": false, "license": "专有 API", "released": "2026-07-21", "params": null, "vram": null, "ctx": 1048576, "reasoning": true, "price_in": 0.3, "price_out": 2.5, "price_flag": "std", "price_note": "官网标准档 $0.30/$2.50。", "ttft": 8.84, "tps": 413, "aa": 37, "aa_effort": "minimal", "aa_max": 37, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 70, "vision": true, "video": true, "sources": ["google-dev-pricing", "aa-lb"], "frontier_since": "2026-07-21", "pos": "高吞吐子代理；护城河是速度；最可能被 Luna 与 Qwen Flash 夹击。", "pred_b_px": -0.08, "pred_b_py": 1.0, "pred_a_px": -0.18, "pred_a_py": 2.0, "pred_c_px": 0.0, "pred_c_py": 0.2, "pred_p": 50, "pred_event": "Flash-Lite 迭代", "pred_fail": "涨价"}, {"id": "gemini-3.1-flash-lite", "name": "Gemini 3.1 Flash-Lite", "vendor": "Google", "tier": "长尾小模型", "open": false, "license": "专有 API", "released": "2026-01-01", "params": null, "vram": null, "ctx": 1048576, "reasoning": false, "price_in": 0.25, "price_out": 1.5, "price_flag": "std", "price_note": "官网 $0.25/$1.50（文本/图/视频）。", "ttft": 1.2, "tps": 400, "aa": null, "aa_effort": null, "aa_max": null, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 65, "vision": true, "video": true, "incomplete": true, "sources": ["google-gemini3"], "frontier_since": null, "pos": "更老的 Lite；能力锚不足，仅作低价多模态备选。", "pred_b_px": 0.0, "pred_b_py": 0.0, "pred_a_px": -0.1, "pred_a_py": 0.5, "pred_c_px": 0.0, "pred_c_py": -0.5, "pred_p": 40, "pred_event": "停售", "pred_fail": "突然补齐跑分并降价"}, {"id": "grok-4.6", "name": "Grok 4.6", "vendor": "xAI", "tier": "旗舰", "open": false, "license": "专有 API", "released": "2026-08-12", "params": null, "vram": null, "ctx": 500000, "reasoning": true, "price_in": 2.0, "price_out": 6.0, "price_flag": "std", "price_note": "官网 <200K 为 $2/$6，≥200K 整单翻倍 $4/$12。本图取标准短上下文档。缓存 $0.50 不用。", "ttft": 33.93, "tps": 59, "aa": 59, "aa_effort": "medium", "aa_max": 61, "arena": null, "gpqa": 94.9, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": 88.4, "agentic": null, "mm": 70, "vision": true, "video": false, "sources": ["xai-docs", "aa-lb", "felloai", "mungomash"], "frontier_since": "2026-08-12", "pos": "同能力带最便宜的闭源旗舰之一；护城河是 $2/$6 与长程更少轮次；最可能被 OpenAI 促销永久化或 Anthropic 降价替代。GPQA 94.9 为第三方汇总，实验室公告未列，并列存疑。", "pred_b_px": -0.05, "pred_b_py": 1.2, "pred_a_px": -0.15, "pred_a_py": 2.5, "pred_c_px": 0.0, "pred_c_py": 0.4, "pred_p": 66, "pred_event": "Grok 4.7 或 4.6 降价", "pred_fail": "长上下文翻倍价成为默认账单"}, {"id": "grok-4.5", "name": "Grok 4.5", "vendor": "xAI", "tier": "中端", "open": false, "license": "专有 API", "released": "2026-07-01", "params": null, "vram": null, "ctx": 500000, "reasoning": true, "price_in": 2.0, "price_out": 6.0, "price_flag": "std", "price_note": "与 4.6 同价，能力更低，被 4.6 支配。", "ttft": 11.21, "tps": 60, "aa": 56, "aa_effort": "high", "aa_max": 56, "arena": 1499, "gpqa": null, "swe": null, "swe_pro": 64.7, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 68, "vision": true, "video": false, "sources": ["xai-docs", "aa-lb", "swfte"], "frontier_since": null, "pos": "上一代 Grok，同价应迁 4.6。", "pred_b_px": 0.0, "pred_b_py": -0.5, "pred_a_px": -0.2, "pred_a_py": 0.0, "pred_c_px": 0.0, "pred_c_py": -1.0, "pred_p": 70, "pred_event": "降价清库存", "pred_fail": "4.5 单独降到 $1 档"}, {"id": "grok-4.3", "name": "Grok 4.3", "vendor": "xAI", "tier": "中端", "open": false, "license": "专有 API", "released": "2026-03-09", "params": null, "vram": null, "ctx": 1000000, "reasoning": true, "price_in": 1.25, "price_out": 2.5, "price_flag": "std", "price_note": "官网 <200K $1.25/$2.50。", "ttft": 5.43, "tps": 135, "aa": 36, "aa_effort": "low", "aa_max": 37, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 55, "vision": true, "video": false, "sources": ["xai-docs", "aa-lb"], "frontier_since": null, "pos": "更长上下文的中杯；能力显著低于 4.6。", "pred_b_px": -0.05, "pred_b_py": 0.5, "pred_a_px": -0.15, "pred_a_py": 1.0, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 40, "pred_event": "停售", "pred_fail": "4.3 变成默认廉价长文"}, {"id": "grok-build-0.1", "name": "Grok Build 0.1", "vendor": "xAI", "tier": "小杯", "open": false, "license": "专有 API", "released": "2026-08-12", "params": null, "vram": null, "ctx": 256000, "reasoning": true, "price_in": 1.0, "price_out": 2.0, "price_flag": "std", "price_note": "官网 $1/$2。编码专用小杯。AA 无独立头条分，能力按不完整处理。", "ttft": 2.0, "tps": 80, "aa": null, "aa_effort": null, "aa_max": null, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 40, "vision": false, "video": false, "incomplete": true, "sources": ["xai-docs"], "frontier_since": null, "pos": "Grok 编码专用小杯；缺独立跑分。", "pred_b_px": -0.08, "pred_b_py": 1.0, "pred_a_px": -0.2, "pred_a_py": 2.0, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 45, "pred_event": "Build 0.2", "pred_fail": "产品取消"}, {"id": "ds-v4-pro", "name": "DeepSeek V4-Pro 0813", "vendor": "DeepSeek", "tier": "旗舰", "open": true, "license": "MIT", "released": "2026-08-13", "params": "1.6T MoE / 49B 激活", "vram": 640, "ctx": 1048576, "reasoning": true, "price_in": 1.32, "price_out": 3.96, "price_flag": "peak", "price_note": "官网高峰 $1.32/$3.96、非高峰半价。本图取高峰标准档（不用非高峰、不用缓存命中）。OpenRouter 更低，取官网更高。", "ttft": 1.57, "tps": 72, "aa": 53, "aa_effort": "max", "aa_max": 53, "arena": null, "gpqa": 90.1, "swe": null, "swe_pro": 55.4, "aime": null, "mmlu": null, "hle": 41.0, "tb21": 87.9, "agentic": null, "mm": 25, "vision": false, "video": false, "sources": ["deepseek-pricing", "deepseek-zh", "aa-lb", "mungomash", "hf-ds"], "frontier_since": "2026-08-13", "pos": "开源可商用旗舰；护城河是 MIT+自托管；高峰价已不再自动等于最便宜。", "pred_b_px": -0.15, "pred_b_py": 1.5, "pred_a_px": -0.35, "pred_a_py": 3.0, "pred_c_px": 0.0, "pred_c_py": 0.5, "pred_p": 58, "pred_event": "V4.1 或取消高峰溢价", "pred_fail": "许可从 MIT 收回"}, {"id": "ds-v4-flash", "name": "DeepSeek V4-Flash 0731", "vendor": "DeepSeek", "tier": "中端", "open": true, "license": "MIT", "released": "2026-07-31", "params": "284B MoE / 13B 激活", "vram": 80, "ctx": 1048576, "reasoning": true, "price_in": 0.44, "price_out": 1.32, "price_flag": "peak", "price_note": "官网高峰 $0.44/$1.32。第三方仍转述 $0.14/$0.28（8/16 前旧价），取官网高峰。AA 52。", "ttft": 1.05, "tps": 124, "aa": 52, "aa_effort": "max", "aa_max": 52, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": 78.7, "agentic": 45.7, "mm": 20, "vision": false, "video": false, "sources": ["deepseek-pricing", "deepseek-zh", "aa-lb", "felloai", "eesel"], "frontier_since": "2026-07-31", "pos": "开源中杯吞吐；护城河是 MIT 与 13B 激活易部署；高峰价下可能被 Luna 压制。", "pred_b_px": -0.12, "pred_b_py": 1.0, "pred_a_px": -0.3, "pred_a_py": 2.5, "pred_c_px": 0.1, "pred_c_py": 0.3, "pred_p": 60, "pred_event": "恢复平价或 Flash 再训", "pred_fail": "高峰价再上调"}, {"id": "ds-v4-flash-vision", "name": "DeepSeek V4-Flash Vision Exp", "vendor": "DeepSeek", "tier": "小杯", "open": true, "license": "MIT", "released": "2026-08-01", "params": "284B MoE / 13B 激活", "vram": 80, "ctx": 1048576, "reasoning": true, "price_in": 0.44, "price_out": 1.32, "price_flag": "peak", "price_note": "与 Flash 同价的视觉实验档。AA 51。", "ttft": 1.13, "tps": 120, "aa": 51, "aa_effort": "max", "aa_max": 51, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 60, "vision": true, "video": false, "sources": ["deepseek-pricing", "aa-lb"], "frontier_since": null, "pos": "DeepSeek 视觉实验线。", "pred_b_px": -0.1, "pred_b_py": 1.0, "pred_a_px": -0.2, "pred_a_py": 2.0, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 45, "pred_event": "转正", "pred_fail": "实验终止"}, {"id": "qwen3.8-max", "name": "Qwen3.8-Max", "vendor": "Qwen", "tier": "旗舰", "open": false, "license": "API 专有；权重为 Qwen3.8-Max License（非 OSI）", "released": "2026-08-03", "params": "2.4T MoE / 95B 激活", "vram": 1600, "ctx": 1000000, "reasoning": true, "price_in": 2.0, "price_out": 6.0, "price_flag": "std", "price_note": "百炼国际 $2/$6、国内 ¥12/¥36。8/12 权重登陆 HF Qwen/Qwen3.8-2.4T-A95B，但是文本-only、原生 262K，与 API 多模态 1M 不是同一产物。本行按 API 计分，开源独立前沿不纳入，避免把不可复现的 API 分算到权重上。", "ttft": 2.5, "tps": 20, "aa": 58, "aa_effort": "default", "aa_max": 58, "arena": 1496, "gpqa": 92.6, "swe": null, "swe_pro": 67.7, "aime": null, "mmlu": null, "hle": 43.6, "tb21": null, "agentic": null, "mm": 92, "vision": true, "video": true, "sources": ["qwen-bailian", "hf-qwen-max", "scriptbyai", "aa-lb", "felloai", "mungomash", "openrouter"], "frontier_since": "2026-08-03", "pos": "多模态 API 旗舰；护城河是视觉 Arena；自托管权重≠API，故不进开源前沿。", "pred_b_px": -0.1, "pred_b_py": 1.5, "pred_a_px": -0.25, "pred_a_py": 3.0, "pred_c_px": 0.0, "pred_c_py": 0.5, "pred_p": 57, "pred_event": "权重+许可落地", "pred_fail": "权重继续跳票"}, {"id": "qwen3.8-27b", "name": "Qwen3.8 27B", "vendor": "Qwen", "tier": "小杯", "open": true, "license": "Apache-2.0", "released": "2026-08-03", "params": "27B", "vram": 24, "ctx": 256000, "reasoning": true, "price_in": 0.425, "price_out": 2.55, "price_flag": "agg", "price_note": "OpenRouter $0.425/$2.55。HF 模型卡 Apache-2.0 已核实（约 8/14）。AA xhigh=52。", "ttft": 3.01, "tps": 54, "aa": 52, "aa_effort": "xhigh", "aa_max": 52, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 50, "vision": false, "video": false, "sources": ["openrouter", "aa-lb", "hf-qwen-27b"], "frontier_since": "2026-08-03", "pos": "可单卡的强开源小杯；护城河是 27B 可部署；最可能被 Inkling Small 替代。", "pred_b_px": -0.1, "pred_b_py": 1.0, "pred_a_px": -0.2, "pred_a_py": 2.0, "pred_c_px": 0.0, "pred_c_py": 0.3, "pred_p": 52, "pred_event": "新蒸馏", "pred_fail": "托管涨价"}, {"id": "qwen3.7-plus", "name": "Qwen3.7-Plus", "vendor": "Qwen", "tier": "中端", "open": false, "license": "专有 API", "released": "2026-06-01", "params": null, "vram": null, "ctx": 1000000, "reasoning": true, "price_in": 0.4, "price_out": 1.6, "price_flag": "std", "price_note": "scriptbyai $0.40/$1.60；OpenRouter $0.32/$1.28。取更高。", "ttft": 2.08, "tps": 56, "aa": 39, "aa_effort": "default", "aa_max": 39, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 60, "vision": true, "video": false, "sources": ["scriptbyai", "openrouter", "aa-lb"], "frontier_since": null, "pos": "Qwen 中杯 API。", "pred_b_px": -0.08, "pred_b_py": 0.8, "pred_a_px": -0.18, "pred_a_py": 1.5, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 45, "pred_event": "被 3.8 中杯替换", "pred_fail": "停售"}, {"id": "qwen3.7-flash", "name": "Qwen3.7-Flash", "vendor": "Qwen", "tier": "长尾小模型", "open": false, "license": "专有 API", "released": "2026-06-01", "params": null, "vram": null, "ctx": 1000000, "reasoning": false, "price_in": 0.03, "price_out": 0.13, "price_flag": "std", "price_note": "scriptbyai $0.03/$0.13，低价端常由它占据。AA 无头条，能力不完整。", "ttft": 0.8, "tps": 200, "aa": null, "aa_effort": null, "aa_max": null, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 40, "vision": false, "video": false, "incomplete": true, "sources": ["scriptbyai", "openrouter"], "frontier_since": "2026-06-01", "pos": "极低价中文批处理；缺权威能力锚，价格轴仍可能在前沿。", "pred_b_px": -0.05, "pred_b_py": 1.0, "pred_a_px": -0.15, "pred_a_py": 2.0, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 50, "pred_event": "补跑分", "pred_fail": "涨价到 Luna 之上"}, {"id": "kimi-k3", "name": "Kimi K3", "vendor": "Kimi", "tier": "旗舰", "open": true, "license": "Kimi K3 License", "released": "2026-07-16", "params": "2.8T MoE / 104B 激活", "vram": 1600, "ctx": 1048576, "reasoning": true, "price_in": 3.0, "price_out": 15.0, "price_flag": "std", "price_note": "官方/多家 $3/$15。权重约 1.56TB。AA 开源第一 60。", "ttft": 4.38, "tps": 38, "aa": 60, "aa_effort": "max", "aa_max": 60, "arena": 1500, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 88, "vision": true, "video": true, "arena_webdev": 1675.5, "sources": ["kimi-cn", "kimi-en", "packet", "eesel", "aa-lb", "felloai", "hf-kimi"], "frontier_since": "2026-07-16", "pos": "开源能力前沿；护城河是 2.8T 与 Agent/WebDev；自托管门槛极高，API 并不便宜。", "pred_b_px": -0.12, "pred_b_py": 1.0, "pred_a_px": -0.3, "pred_a_py": 2.0, "pred_c_px": 0.0, "pred_c_py": 0.4, "pred_p": 55, "pred_event": "K3 降价或 K3.1", "pred_fail": "许可商业条款收紧"}, {"id": "kimi-k2.7-code", "name": "Kimi K2.7 Code", "vendor": "Kimi", "tier": "中端", "open": true, "license": "Kimi 系列许可", "released": "2026-07-01", "params": null, "vram": 320, "ctx": 262144, "reasoning": true, "price_in": 0.95, "price_out": 4.0, "price_flag": "std", "price_note": "scriptbyai $0.95/$4.00；OpenRouter $0.67/$3.40。取更高。", "ttft": 2.89, "tps": 49, "aa": 43, "aa_effort": "default", "aa_max": 43, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 40, "vision": false, "video": false, "sources": ["scriptbyai", "openrouter", "aa-lb"], "frontier_since": null, "pos": "Kimi 编码中杯。", "pred_b_px": -0.08, "pred_b_py": 0.8, "pred_a_px": -0.18, "pred_a_py": 1.5, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 45, "pred_event": "被 K3 蒸馏替代", "pred_fail": "停售"}, {"id": "kimi-k2.5", "name": "Kimi K2.5", "vendor": "Kimi", "tier": "小杯", "open": true, "license": "Kimi 系列许可", "released": "2026-05-01", "params": null, "vram": 160, "ctx": 262144, "reasoning": true, "price_in": 0.6, "price_out": 3.0, "price_flag": "std", "price_note": "scriptbyai $0.60/$3.00。", "ttft": 2.5, "tps": 50, "aa": null, "aa_effort": null, "aa_max": null, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 35, "vision": false, "video": false, "incomplete": true, "sources": ["scriptbyai"], "frontier_since": null, "pos": "Kimi 小杯遗留。", "pred_b_px": 0.0, "pred_b_py": 0.0, "pred_a_px": -0.1, "pred_a_py": 0.5, "pred_c_px": 0.0, "pred_c_py": -0.5, "pred_p": 40, "pred_event": "停售", "pred_fail": "突然补齐 AA>50"}, {"id": "glm-5.3", "name": "GLM-5.3", "vendor": "GLM", "tier": "旗舰", "open": false, "license": "API 专有（权重预告 8/28，8/26 仍 401）", "released": "2026-08-14", "params": "744B", "vram": null, "ctx": 1000000, "reasoning": true, "price_in": 1.4, "price_out": 4.4, "price_flag": "std", "price_note": "Z.ai 定价表已列 $1.40/$4.40，与 5.2 同价。国内 ¥8/¥28（约 $1.12/$3.91，按 7.14）。双源取更高国际美元档。权重仓库 8/26 仍 401，预告约 8/28 开源。AA 60。", "ttft": 1.57, "tps": 90, "aa": 60, "aa_effort": "max", "aa_max": 60, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 50, "vision": false, "video": false, "sources": ["z-pricing", "aa-lb", "felloai", "scriptbyai", "openrouter"], "frontier_since": "2026-08-14", "pos": "后训练跳点；护城河是 agent 分；权重不到则无法私有化。厂商 Terminal-Bench 3.0 28.3 未经独立审计。", "pred_b_px": -0.05, "pred_b_py": 1.0, "pred_a_px": -0.2, "pred_a_py": 2.0, "pred_c_px": 0.15, "pred_c_py": 0.0, "pred_p": 50, "pred_event": "权重 MIT 落地", "pred_fail": "独立复现 AA 大幅低于 60"}, {"id": "glm-5.2", "name": "GLM-5.2", "vendor": "GLM", "tier": "中端", "open": true, "license": "MIT", "released": "2026-07-01", "params": "744B", "vram": 480, "ctx": 1048576, "reasoning": true, "price_in": 1.4, "price_out": 4.4, "price_flag": "std", "price_note": "多家 $1.40/$4.40。AA max=53。可下载 MIT。", "ttft": 1.7, "tps": 71, "aa": 53, "aa_effort": "max", "aa_max": 53, "arena": 1483, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 45, "vision": false, "video": false, "arena_webdev": 1587.1, "sources": ["aa-lb", "felloai", "scriptbyai"], "frontier_since": "2026-07-01", "pos": "当前可托管的 GLM 开源点；护城河是 MIT；最可能被 5.3 权重替代。", "pred_b_px": -0.08, "pred_b_py": 0.5, "pred_a_px": -0.2, "pred_a_py": 1.0, "pred_c_px": 0.0, "pred_c_py": -0.5, "pred_p": 55, "pred_event": "5.3 权重", "pred_fail": "5.2 停更且 5.3 永不放权"}, {"id": "glm-4.5-air", "name": "GLM-4.5-Air", "vendor": "GLM", "tier": "小杯", "open": true, "license": "MIT", "released": "2025-07-28", "params": "Air 档", "vram": 48, "ctx": 131072, "reasoning": true, "price_in": 0.2, "price_out": 1.1, "price_flag": "std", "price_note": "scriptbyai $0.20/$1.10。OpenRouter $0.13/$0.85，取更高。", "ttft": 1.2, "tps": 90, "aa": null, "aa_effort": null, "aa_max": null, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 25, "vision": false, "video": false, "incomplete": true, "sources": ["scriptbyai", "openrouter"], "frontier_since": null, "pos": "GLM 可部署小杯。", "pred_b_px": -0.05, "pred_b_py": 0.5, "pred_a_px": -0.15, "pred_a_py": 1.0, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 40, "pred_event": "Air 新版", "pred_fail": "停售"}, {"id": "llama-4-maverick", "name": "Llama 4 Maverick", "vendor": "Llama", "tier": "旗舰", "open": true, "license": "Llama 社区许可", "released": "2026-04-05", "params": "Maverick MoE", "vram": 160, "ctx": 1048576, "reasoning": false, "price_in": 0.2, "price_out": 0.8, "price_flag": "agg", "price_note": "无统一官方 API 价。OpenRouter $0.20/$0.80，scriptbyai $0.20/$0.60，取更高。AA 仅 14。", "ttft": 0.93, "tps": 101, "aa": 14, "aa_effort": "default", "aa_max": 14, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 70, "vision": true, "video": false, "sources": ["openrouter", "scriptbyai", "aa-lb"], "frontier_since": null, "pos": "美系开源合规常用底座；能力已被 2026 中文开源甩开，是叙事与现实落差点。", "pred_b_px": -0.05, "pred_b_py": 2.0, "pred_a_px": -0.1, "pred_a_py": 8.0, "pred_c_px": 0.0, "pred_c_py": 0.5, "pred_p": 35, "pred_event": "Llama 5", "pred_fail": "Llama 4 停更"}, {"id": "llama-4-scout", "name": "Llama 4 Scout", "vendor": "Llama", "tier": "中端", "open": true, "license": "Llama 社区许可", "released": "2026-04-05", "params": "Scout MoE", "vram": 80, "ctx": 10000000, "reasoning": false, "price_in": 0.11, "price_out": 0.34, "price_flag": "agg", "price_note": "scriptbyai/OpenRouter $0.11/$0.34。10M 上下文。AA 10。", "ttft": 0.75, "tps": 135, "aa": 10, "aa_effort": "default", "aa_max": 10, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 60, "vision": true, "video": false, "sources": ["openrouter", "scriptbyai", "aa-lb"], "frontier_since": "2026-04-05", "pos": "超长上下文开源点；能力弱，长文前沿可能仍占一席。", "pred_b_px": -0.05, "pred_b_py": 1.0, "pred_a_px": -0.1, "pred_a_py": 3.0, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 40, "pred_event": "Scout 2", "pred_fail": "10M 名存实亡"}, {"id": "llama-3.3-70b", "name": "Llama 3.3 70B", "vendor": "Llama", "tier": "小杯", "open": true, "license": "Llama 社区许可", "released": "2024-12-06", "params": "70B", "vram": 40, "ctx": 131072, "reasoning": false, "price_in": 0.71, "price_out": 0.71, "price_flag": "agg", "price_note": "OpenRouter $0.71/$0.71。AA 9。", "ttft": 1.7, "tps": 83, "aa": 9, "aa_effort": "default", "aa_max": 9, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 20, "vision": false, "video": false, "sources": ["openrouter", "aa-lb"], "frontier_since": null, "pos": "上一代 70B，本地常用但已不在能力前沿。", "pred_b_px": 0.0, "pred_b_py": 0.0, "pred_a_px": -0.1, "pred_a_py": 0.5, "pred_c_px": 0.0, "pred_c_py": -0.5, "pred_p": 30, "pred_event": "淡出", "pred_fail": "突然蒸馏到 AA>40"}, {"id": "llama-3.1-8b", "name": "Llama 3.1 8B", "vendor": "Llama", "tier": "长尾小模型", "open": true, "license": "Llama 社区许可", "released": "2024-07-23", "params": "8B", "vram": 8, "ctx": 131072, "reasoning": false, "price_in": 0.05, "price_out": 0.08, "price_flag": "agg", "price_note": "OpenRouter $0.05/$0.08。边缘设备常客。", "ttft": 0.5, "tps": 200, "aa": null, "aa_effort": null, "aa_max": null, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 10, "vision": false, "video": false, "incomplete": true, "sources": ["openrouter"], "frontier_since": null, "pos": "边缘 8B；能力弱但部署最便宜。", "pred_b_px": 0.0, "pred_b_py": 0.0, "pred_a_px": -0.05, "pred_a_py": 0.5, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 35, "pred_event": "被 Gemma 4 / Ministral 替代", "pred_fail": "官方复活成 2026 小杯"}, {"id": "muse-spark-1.2", "name": "Muse Spark 1.2", "vendor": "Meta", "tier": "旗舰", "open": false, "license": "专有 API", "released": "2026-08-05", "params": null, "vram": null, "ctx": 1048576, "reasoning": true, "price_in": 1.25, "price_out": 4.25, "price_flag": "std", "price_note": "标准档 $1.25/$4.25。Contributor $0.10/$0.20 以训练数据换价，本图不用。AA xhigh=57。", "ttft": null, "tps": null, "aa": 57, "aa_effort": "xhigh", "aa_max": 57, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": 80.0, "agentic": null, "mm": 75, "vision": true, "video": false, "sources": ["felloai", "aa-lb", "scriptbyai", "openrouter"], "frontier_since": "2026-08-05", "pos": "Meta 闭源 API 新旗舰；护城河是价与 agent 分；Contributor 低价不可作标准比较。", "pred_b_px": -0.08, "pred_b_py": 1.0, "pred_a_px": -0.2, "pred_a_py": 2.0, "pred_c_px": 0.0, "pred_c_py": 0.3, "pred_p": 52, "pred_event": "Muse 1.3 或开源权重", "pred_fail": "仅限美国再收缩"}, {"id": "mistral-medium-3.5", "name": "Mistral Medium 3.5", "vendor": "Mistral", "tier": "旗舰", "open": true, "license": "Modified MIT", "released": "2026-04-28", "params": null, "vram": 160, "ctx": 262144, "reasoning": true, "price_in": 1.5, "price_out": 7.5, "price_flag": "std", "price_note": "官网/OpenRouter $1.50/$7.50。AA 30。SWE Verified 实验室 77.6。", "ttft": 2.26, "tps": 145, "aa": 30, "aa_effort": "default", "aa_max": 30, "arena": null, "gpqa": null, "swe": 77.6, "swe_pro": null, "aime": null, "mmlu": null, "hle": 13.8, "tb21": null, "agentic": null, "mm": 70, "vision": true, "video": false, "sources": ["mistral-docs", "aa-lb", "mungomash", "openrouter"], "frontier_since": null, "pos": "欧系合规开源；能力已落后两代，GDPR 故事强过跑分。", "pred_b_px": -0.1, "pred_b_py": 2.0, "pred_a_px": -0.25, "pred_a_py": 5.0, "pred_c_px": 0.0, "pred_c_py": 0.5, "pred_p": 40, "pred_event": "Medium 4", "pred_fail": "许可改为非商用"}, {"id": "mistral-large-3", "name": "Mistral Large 3", "vendor": "Mistral", "tier": "中端", "open": true, "license": "Apache-2.0", "released": "2025-12-01", "params": null, "vram": 120, "ctx": 256000, "reasoning": false, "price_in": 0.5, "price_out": 1.5, "price_flag": "std", "price_note": "scriptbyai $0.50/$1.50。AA 16。", "ttft": 1.19, "tps": 50, "aa": 16, "aa_effort": "default", "aa_max": 16, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 65, "vision": true, "video": false, "sources": ["scriptbyai", "aa-lb", "mistral-docs"], "frontier_since": null, "pos": "开源多模态中杯，能力偏弱。", "pred_b_px": -0.05, "pred_b_py": 0.5, "pred_a_px": -0.15, "pred_a_py": 2.0, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 35, "pred_event": "Large 4", "pred_fail": "停售"}, {"id": "mistral-small-4", "name": "Mistral Small 4", "vendor": "Mistral", "tier": "小杯", "open": true, "license": "Apache-2.0", "released": "2026-03-01", "params": null, "vram": 24, "ctx": 256000, "reasoning": true, "price_in": 0.15, "price_out": 0.6, "price_flag": "std", "price_note": "scriptbyai $0.15/$0.60。AA 20。", "ttft": 0.75, "tps": 175, "aa": 20, "aa_effort": "default", "aa_max": 20, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 55, "vision": true, "video": false, "sources": ["scriptbyai", "aa-lb", "mistral-docs"], "frontier_since": null, "pos": "欧系小杯本地部署。", "pred_b_px": -0.05, "pred_b_py": 1.0, "pred_a_px": -0.15, "pred_a_py": 2.0, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 40, "pred_event": "Small 5", "pred_fail": "涨价"}, {"id": "ministral-3-3b", "name": "Ministral 3 3B", "vendor": "Mistral", "tier": "长尾小模型", "open": true, "license": "Apache-2.0", "released": "2025-12-01", "params": "3B", "vram": 6, "ctx": 256000, "reasoning": false, "price_in": 0.1, "price_out": 0.1, "price_flag": "std", "price_note": "scriptbyai $0.10/$0.10。AA 7。低价端长尾。", "ttft": 0.61, "tps": 197, "aa": 7, "aa_effort": "default", "aa_max": 7, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 40, "vision": true, "video": false, "sources": ["scriptbyai", "aa-lb", "mistral-docs"], "frontier_since": "2025-12-01", "pos": "端侧 3B；可能占据极低价弱能力前沿。", "pred_b_px": -0.05, "pred_b_py": 0.5, "pred_a_px": -0.1, "pred_a_py": 1.5, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 40, "pred_event": "Ministral 4", "pred_fail": "停售"}, {"id": "minimax-m3", "name": "MiniMax M3", "vendor": "MiniMax", "tier": "旗舰", "open": true, "license": "开源权重（核模型卡）", "released": "2026-07-01", "params": null, "vram": 320, "ctx": 1048576, "reasoning": true, "price_in": 0.3, "price_out": 1.2, "price_flag": "std", "price_note": "OpenRouter/scriptbyai ≤512K $0.30/$1.20，更长上下文翻倍。取短档。AA 45。", "ttft": 1.23, "tps": 137, "aa": 45, "aa_effort": "default", "aa_max": 45, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 60, "vision": false, "video": false, "sources": ["openrouter", "scriptbyai", "aa-lb"], "frontier_since": "2026-07-01", "pos": "黑马低价 1M 上下文；护城河是价；最可能被 Flash/Luna 挤压。", "pred_b_px": -0.08, "pred_b_py": 1.5, "pred_a_px": -0.2, "pred_a_py": 3.0, "pred_c_px": 0.0, "pred_c_py": 0.5, "pred_p": 48, "pred_event": "M4", "pred_fail": "配额崩或涨价"}, {"id": "inkling-small", "name": "Inkling Small", "vendor": "Thinking Machines", "tier": "小杯", "open": true, "license": "Apache-2.0", "released": "2026-07-25", "params": "276B MoE / 12B 激活", "vram": 80, "ctx": 1048576, "reasoning": true, "price_in": 0.45, "price_out": 1.2, "price_flag": "agg", "price_note": "OpenRouter $0.45/$1.20。AA 41。", "ttft": 2.03, "tps": 131, "aa": 41, "aa_effort": "default", "aa_max": 41, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 55, "vision": true, "video": false, "sources": ["openrouter", "aa-lb", "felloai"], "frontier_since": "2026-07-25", "pos": "新晋开源黑马小杯；护城河是 Apache 与 12B 激活。", "pred_b_px": -0.1, "pred_b_py": 1.5, "pred_a_px": -0.25, "pred_a_py": 3.0, "pred_c_px": 0.0, "pred_c_py": 0.5, "pred_p": 50, "pred_event": "Inkling Small v2", "pred_fail": "权重撤回"}, {"id": "inkling", "name": "Inkling", "vendor": "Thinking Machines", "tier": "中端", "open": true, "license": "Apache-2.0", "released": "2026-07-01", "params": "约 1T 级 MoE 推算", "vram": 320, "ctx": 1048576, "reasoning": true, "price_in": 0.95, "price_out": 4.05, "price_flag": "agg", "price_note": "OpenRouter $0.95/$4.05。AA 42，与 Small 几乎同分，性价比差。", "ttft": 2.88, "tps": 50, "aa": 42, "aa_effort": "default", "aa_max": 42, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 60, "vision": true, "video": false, "sources": ["openrouter", "aa-lb", "felloai"], "frontier_since": null, "pos": "大杯 Inkling，几乎被 Small 支配。", "pred_b_px": -0.15, "pred_b_py": 1.0, "pred_a_px": -0.3, "pred_a_py": 2.0, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 45, "pred_event": "降价", "pred_fail": "Small 停更而大杯单飞"}, {"id": "command-a-plus", "name": "Command A+", "vendor": "Cohere", "tier": "旗舰", "open": false, "license": "专有 API", "released": "2026-06-01", "params": null, "vram": null, "ctx": 192000, "reasoning": false, "price_in": 2.5, "price_out": 10.0, "price_flag": "std", "price_note": "scriptbyai Command A $2.50/$10。AA 23。低延迟。", "ttft": 0.39, "tps": 261, "aa": 23, "aa_effort": "default", "aa_max": 23, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 40, "vision": false, "video": false, "sources": ["scriptbyai", "aa-lb"], "frontier_since": null, "pos": "企业检索向；能力落后，可能在延迟前沿有一席。", "pred_b_px": -0.08, "pred_b_py": 1.0, "pred_a_px": -0.2, "pred_a_py": 2.0, "pred_c_px": 0.0, "pred_c_py": 0.0, "pred_p": 35, "pred_event": "North 线替代", "pred_fail": "涨价"}, {"id": "nemotron-3-ultra", "name": "Nemotron 3 Ultra", "vendor": "NVIDIA", "tier": "旗舰", "open": true, "license": "NVIDIA 开放许可", "released": "2026-03-01", "params": "550B MoE / 55B 激活", "vram": 320, "ctx": 262144, "reasoning": true, "price_in": 0.6, "price_out": 3.6, "price_flag": "agg", "price_note": "OpenRouter $0.60/$3.60。AA 38。", "ttft": 1.98, "tps": 193, "aa": 38, "aa_effort": "default", "aa_max": 38, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 50, "vision": false, "video": false, "sources": ["openrouter", "aa-lb"], "frontier_since": null, "pos": "NVIDIA 开源超大 MoE；适合自家栈。", "pred_b_px": -0.08, "pred_b_py": 1.5, "pred_a_px": -0.2, "pred_a_py": 3.0, "pred_c_px": 0.0, "pred_c_py": 0.5, "pred_p": 42, "pred_event": "Nemotron 4", "pred_fail": "许可收紧"}, {"id": "longcat-2.0", "name": "LongCat 2.0", "vendor": "Meituan", "tier": "中端", "open": true, "license": "开源（核模型卡）", "released": "2026-08-01", "params": null, "vram": 160, "ctx": 1048756, "reasoning": true, "price_in": 0.3, "price_out": 1.2, "price_flag": "agg", "price_note": "OpenRouter $0.30/$1.20。AA 34。", "ttft": 2.85, "tps": 42, "aa": 34, "aa_effort": "default", "aa_max": 34, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 30, "vision": false, "video": false, "sources": ["openrouter", "aa-lb"], "frontier_since": null, "pos": "美团长上下文黑马。", "pred_b_px": -0.08, "pred_b_py": 1.5, "pred_a_px": -0.2, "pred_a_py": 3.0, "pred_c_px": 0.0, "pred_c_py": 0.5, "pred_p": 40, "pred_event": "2.1", "pred_fail": "仅国内可用"}, {"id": "seed-2.0-code", "name": "Seed-2.0-Code", "vendor": "ByteDance", "tier": "中端", "open": false, "license": "专有 API", "released": "2026-08-01", "params": null, "vram": null, "ctx": 262144, "reasoning": true, "price_in": 0.5, "price_out": 3.0, "price_flag": "agg", "price_note": "OpenRouter $0.50/$3.00。AA 编码向，综合分缺省，不完整。", "ttft": null, "tps": null, "aa": null, "aa_effort": null, "aa_max": null, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 30, "vision": false, "video": false, "incomplete": true, "sources": ["openrouter"], "frontier_since": null, "pos": "字节编码专用 API。", "pred_b_px": -0.08, "pred_b_py": 2.0, "pred_a_px": -0.2, "pred_a_py": 4.0, "pred_c_px": 0.0, "pred_c_py": 0.5, "pred_p": 40, "pred_event": "Seed 2.1", "pred_fail": "仅国内"}, {"id": "gemma-4-31b", "name": "Gemma 4 31B", "vendor": "Google", "tier": "小杯", "open": true, "license": "Gemma 许可", "released": "2026-06-01", "params": "31B", "vram": 24, "ctx": 256000, "reasoning": true, "price_in": 0.05, "price_out": 0.05, "price_flag": "free-eq", "price_note": "AA 标价 $0。免费折算假设：月配额 20M in+5M out，机会成本按 $0.05/M 计。AA 30。", "ttft": 1.07, "tps": 35, "aa": 30, "aa_effort": "default", "aa_max": 30, "arena": null, "gpqa": null, "swe": null, "swe_pro": null, "aime": null, "mmlu": null, "hle": null, "tb21": null, "agentic": null, "mm": 55, "vision": true, "video": false, "sources": ["aa-lb"], "frontier_since": "2026-06-01", "pos": "可本地的 Google 开源小杯；免费额度折算后仍可能在低价前沿。", "pred_b_px": 0.0, "pred_b_py": 1.5, "pred_a_px": -0.1, "pred_a_py": 3.0, "pred_c_px": 0.1, "pred_c_py": 0.5, "pred_p": 45, "pred_event": "Gemma 5", "pred_fail": "许可改非商用"}];
+const SOURCES = [["anthropic-pricing", "Anthropic 定价页", "https://docs.anthropic.com/en/docs/about-claude/pricing", "2026-08-26", "en"], ["anthropic-overview", "Anthropic 模型总览", "https://docs.anthropic.com/en/docs/about-claude/models/overview", "2026-08-26", "en"], ["openai-pricing", "OpenAI API 定价", "https://developers.openai.com/api/docs/pricing", "2026-08-26", "en"], ["openai-gpt56", "GPT-5.6 发布页", "https://openai.com/index/gpt-5-6/", "2026-08-26", "en"], ["openai-sol-cut", "Sol 降价公告", "https://community.openai.com/t/20-price-reduction-for-gpt-5-6-sol-api-codex-credits-and-chatgpt-work/1391726", "2026-08-21", "en"], ["xai-docs", "xAI 模型与定价", "https://docs.x.ai/docs/models", "2026-08-26", "en"], ["deepseek-pricing", "DeepSeek 官方定价", "https://api-docs.deepseek.com/quick_start/pricing", "2026-08-26", "en"], ["deepseek-zh", "DeepSeek 中文定价页", "https://api-docs.deepseek.com/zh-cn/quick_start/pricing", "2026-08-26", "zh"], ["google-dev-pricing", "Gemini Developer API 定价", "https://ai.google.dev/gemini-api/docs/pricing", "2026-08-26", "en"], ["google-gemini3", "Gemini 3 开发者指南", "https://ai.google.dev/gemini-api/docs/gemini-3", "2026-08-26", "en"], ["gcp-agent-pricing", "Google Cloud Agent Platform 定价", "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing", "2026-08-26", "en"], ["google-37-docs", "Gemini 3.7 Flash 文档", "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-7-flash", "2026-08-13", "en"], ["aa-lb", "Artificial Analysis 模型榜", "https://artificialanalysis.ai/leaderboards/models", "2026-08-26", "en"], ["aa-index", "AA Intelligence Index", "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index", "2026-08-26", "en"], ["openrouter", "OpenRouter 模型目录 API", "https://openrouter.ai/api/v1/models", "2026-08-26", "en"], ["felloai", "FelloAI 2026-08 模型盘点", "https://felloai.com/best-ai-models/", "2026-08-22", "en"], ["scriptbyai", "LLM API 定价汇总", "https://www.scriptbyai.com/gpt-gemini-claude-pricing/", "2026-08-26", "en"], ["mungomash", "前沿基准矩阵", "https://mungomash.com/ai/benchmarks/", "2026-08-21", "en"], ["jessemoraga", "Opus 5 系统卡核对", "https://jessemoraga.com/2026/07/25/claude-opus-5-benchmarks/", "2026-07-25", "en"], ["benchlm-swe", "SWE-bench Verified 榜", "https://benchlm.ai/benchmarks/swe-bench-verified", "2026-08-25", "en"], ["swfte", "LMArena Elo 快照", "https://www.swfte.com/ai/lm/leaderboard", "2026-08-26", "en"], ["modelgauntlet", "LMArena 官方评级快照", "https://modelgauntlet.com/leaderboard/", "2026-07-20", "en"], ["mistral-docs", "Mistral 模型总览", "https://docs.mistral.ai/getting-started/models/models_overview", "2026-08-26", "en"], ["packet", "开源 API 指南", "https://packet.ai/blog/open-source-llm-api", "2026-08-26", "en"], ["eesel", "V4 Flash vs K3", "https://www.eesel.ai/blog/deepseek-v4-flash-vs-kimi-k3", "2026-08-26", "en"], ["capital", "K3 vs V4 规格", "https://capitalandcompute.net/blog/kimi-k3-vs-deepseek-v4/", "2026-08-26", "en"], ["aidownside", "静默降智综述", "https://theaidownside.com/posts/voices-you-paid-for-the-big-model.html", "2026-08-26", "en"], ["oai-downgrade", "GPT-5.6 路由降级工单", "https://community.openai.com/t/possible-gpt-5-6-sol-routing-mismatch-selected-gpt-5-6-but-server-metadata-shows-gpt-5-5-mini/1391818", "2026-08-23", "en"], ["devday", "OpenAI DevDay 2026-09-29", "https://gadgetbond.com/openai-devday-2026-september-29-san-francisco/", "2026-08-26", "en"], ["google-changelog", "Gemini API 更新日志", "https://ai.google.dev/gemini-api/docs/changelog", "2026-08-26", "en"], ["anthropic-notes", "Claude 应用发布说明", "https://docs.anthropic.com/en/release-notes/claude-apps", "2026-08-26", "en"], ["hf-ds", "DeepSeek V4 HuggingFace 模型卡", "https://huggingface.co/deepseek-ai", "2026-08-26", "en"], ["hf-kimi", "Kimi K3 模型卡（权重体量）", "https://huggingface.co/moonshotai", "2026-08-26", "en"], ["hf-qwen-max", "Qwen3.8-2.4T-A95B 模型卡", "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B", "2026-08-26", "en"], ["hf-qwen-27b", "Qwen3.8-27B 模型卡", "https://huggingface.co/Qwen/Qwen3.8-27B", "2026-08-26", "en"], ["qwen-bailian", "阿里云百炼 Qwen3.8-Max 定价", "https://help.aliyun.com/zh/model-studio/qwen3-8-max", "2026-08-26", "zh"], ["kimi-cn", "Kimi K3 中文定价页", "https://www.kimi.com/zh-cn/resources/kimi-k3-pricing", "2026-08-26", "zh"], ["kimi-en", "Kimi K3 英文定价页", "https://www.kimi.com/resources/kimi-k3-pricing", "2026-08-26", "en"], ["z-pricing", "Z.ai GLM 定价表", "https://docs.z.ai/guides/overview/pricing", "2026-08-26", "en"], ["qwen-card", "Qwen3.8 开源卡基准表（经 mungomash 转引并取保守值）", "https://mungomash.com/ai/benchmarks/", "2026-08-21", "en"], ["devtk", "2026-08 API 价对照", "https://devtk.ai/en/blog/ai-api-pricing-comparison-2026/", "2026-08-26", "en"], ["codercops", "GPT/Gemini/Grok 价对照", "https://blog.codercops.com/blog/llm-api-pricing-comparison-gpt-gemini-grok-2026", "2026-08-26", "en"]];
+const CUTOFF = "2026-08-26";
+const GEN = "2026-08-26";
+const FORECAST = "2026-11-24";
+window.__DATA__ = {models: MODELS, sources: SOURCES, cutoff: CUTOFF, gen: GEN, forecast: FORECAST};
+</script>
+<script>
+const W0 = {reasoning:0.28, code:0.24, general:0.20, longctx:0.14, multimodal:0.14};
+const W_EQ = {reasoning:0.20, code:0.20, general:0.20, longctx:0.20, multimodal:0.20};
+const W_CODE = {reasoning:0.15, code:0.40, general:0.15, longctx:0.15, multimodal:0.15};
+const W_RSN = {reasoning:0.40, code:0.15, general:0.20, longctx:0.15, multimodal:0.10};
+
+function clip(x,a,b){return Math.max(a,Math.min(b,x));}
+function avg(xs){const y=xs.filter(v=>v!=null && !Number.isNaN(v)); return y.length? y.reduce((s,v)=>s+v,0)/y.length : null;}
+function costOf(m){return 0.75*m.price_in + 0.25*m.price_out;}
+function daysBetween(a,b){return Math.round((Date.parse(b)-Date.parse(a))/86400000);}
+function fmt(n,d){if(n==null||Number.isNaN(n)) return "—"; return Number(n).toFixed(d);}
+function srcMap(){const o={}; SOURCES.forEach(s=>o[s[0]]=s); return o;}
+const SRC = srcMap();
+
+function dimOf(m){
+  const aa = m.aa!=null ? clip(m.aa/0.70,0,100) : null;
+  const arena = m.arena!=null ? clip((m.arena-1200)/(1550-1200)*100,0,100) : null;
+  const web = m.arena_webdev!=null ? clip((m.arena_webdev-1400)/400*100,0,100) : null;
+  const gpqa = m.gpqa==null? null : (aa!=null? Math.min(m.gpqa, aa+8) : Math.min(m.gpqa,90));
+  const reasoning = avg([m.hle, gpqa, m.aime, aa]);
+  const code = avg([m.swe, m.swe_pro, m.tb21, web]);
+  const general = avg([arena, m.mmlu, aa]);
+  const longctx = clip(Math.log(m.ctx/8192)/Math.log(10000000/8192)*100, 0, 100);
+  const multimodal = m.mm!=null ? m.mm : null;
+  const agent = avg([m.agentic!=null? clip(m.agentic*(100/60),0,100):null, code, reasoning]);
+  return {reasoning, code, general, longctx, multimodal, agent, aa, arena};
+}
+
+function scoreWith(m, W){
+  const d = dimOf(m);
+  const hard = [d.reasoning, d.code, d.general].some(v=>v!=null);
+  if(!hard){
+    const s = clip((d.longctx||0)*0.35 + (d.multimodal||0)*0.25, 0, 25);
+    return {score:s, used:["longctx","multimodal"], incomplete:true, d};
+  }
+  let num=0, den=0, used=[];
+  ["reasoning","code","general","longctx","multimodal"].forEach(k=>{
+    if(d[k]!=null){ num += W[k]*d[k]; den += W[k]; used.push(k); }
+  });
+  return {score: den? num/den : 0, used, incomplete:!!m.incomplete, d};
+}
+
+function enrich(W){
+  return MODELS.map(m=>{
+    const c = costOf(m);
+    const sc = scoreWith(m, W);
+    const pred = {
+      b:{cost: c*(1+m.pred_b_px), score: sc.score+m.pred_b_py},
+      a:{cost: c*(1+m.pred_a_px), score: sc.score+m.pred_a_py},
+      c:{cost: c*(1+m.pred_c_px), score: sc.score+m.pred_c_py}
     };
-    
-    let lang = localStorage.getItem('lang') || 'zh';
-    let theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
-    let pendingLink = '';
-    let lastActiveEl = null;
-    
-    const $ = s => document.querySelector(s);
-    const $$ = s => document.querySelectorAll(s);
-    
-    const langBtn = $('#langToggle');
-    const themeBtn = $('#themeToggle');
-    const modal = $('#modal');
-    const copyBtn = $('#copyBtn');
-    const closeBtn = $('#closeBtn');
-    const copyOk = $('#copyOk');
-    
-    const isWechat = () => /MicroMessenger/i.test(navigator.userAgent);
-    const i18nEls = $$('[data-i18n]');
-    
-    function updateLang() {
-      i18nEls.forEach(el => {
-        const key = el.dataset.i18n;
-        if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
-      });
-      document.documentElement.lang = lang === 'zh' ? 'zh' : 'en';
-      langBtn.textContent = lang === 'zh' ? 'EN' : '中';
-    }
-    
-    function updateTheme() {
-      document.documentElement.dataset.theme = theme;
-      const sun = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`;
-      const moon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
-      themeBtn.innerHTML = theme === 'dark' ? sun : moon;
-    }
-    
-    function showModal(link) {
-      lastActiveEl = document.activeElement;
-      pendingLink = link;
-      modal.classList.add('active');
-      setTimeout(() => copyBtn.focus(), 0);
-    }
-    
-    function hideModal() {
-      modal.classList.remove('active');
-      copyOk.classList.remove('show');
-      if (lastActiveEl && typeof lastActiveEl.focus === 'function') lastActiveEl.focus();
-    }
-    
-    async function copy(text) {
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        const t = document.createElement('textarea');
-        t.value = text;
-        document.body.appendChild(t);
-        t.select();
-        document.execCommand('copy');
-        document.body.removeChild(t);
-      }
-      copyOk.classList.add('show');
-      setTimeout(() => copyOk.classList.remove('show'), 2000);
-    }
-    
-    langBtn.onclick = () => {
-      lang = lang === 'zh' ? 'en' : 'zh';
-      localStorage.setItem('lang', lang);
-      updateLang();
-    };
-    
-    themeBtn.onclick = () => {
-      theme = theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('theme', theme);
-      updateTheme();
-    };
-    
-    $$('.okx-link').forEach(a => {
-      a.onclick = e => {
-        if (isWechat()) {
-          e.preventDefault();
-          showModal(a.href);
-        }
-      };
+    return Object.assign({}, m, {
+      cost:c, score:sc.score, used:sc.used, incomplete:sc.incomplete||!!m.incomplete, d:sc.d, pred
     });
-    
-    copyBtn.onclick = () => copy(pendingLink);
-    closeBtn.onclick = hideModal;
-    modal.onclick = e => e.target === modal && hideModal();
-    
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && modal.classList.contains('active')) hideModal();
-    }, { passive: true });
-    
-    matchMedia('(prefers-color-scheme:dark)').addEventListener('change', e => {
-      if (!localStorage.getItem('theme')) {
-        theme = e.matches ? 'dark' : 'light';
-        updateTheme();
+  });
+}
+
+function pareto(list, xKey, yKey){
+  const pts = list.filter(m=>m[xKey]!=null && m[yKey]!=null);
+  return pts.filter(a=> !pts.some(b=> b!==a && b[xKey]<=a[xKey] && b[yKey]>=a[yKey] && (b[xKey]<a[xKey] || b[yKey]>a[yKey])));
+}
+function idsOf(arr){return arr.map(m=>m.id).sort().join(",");}
+
+let WEIGHTS = Object.assign({}, W0);
+let DATA = [];
+let state = {tab:"all", log:true, q:"", vendors:new Set(), open:"all", price:"all", sort:"score", dir:-1, sel:null};
+
+function apply(){
+  DATA = enrich(WEIGHTS);
+  DATA.forEach(m=>{
+    m._all = false; m._openF=false; m._lat=false;
+  });
+  const all = pareto(DATA, "cost", "score");
+  const op = pareto(DATA.filter(m=>m.open), "cost", "score");
+  const lat = pareto(DATA.filter(m=>m.ttft!=null), "ttft", "score");
+  all.forEach(m=>m._all=true);
+  op.forEach(m=>m._openF=true);
+  lat.forEach(m=>m._lat=true);
+  const sorted = all.slice().sort((a,b)=>a.cost-b.cost);
+  sorted.forEach((m,i)=>{
+    const lo=m.cost, hi = i+1<sorted.length? sorted[i+1].cost : Infinity;
+    m.ruleLo=lo; m.ruleHi=hi;
+    m.daysOn = m.frontier_since? Math.max(0, daysBetween(m.frontier_since, CUTOFF)) : daysBetween(m.released, CUTOFF);
+  });
+  DATA.forEach(m=>{
+    if(!m._all){ m.ruleLo=null; m.ruleHi=null; m.daysOn=null; }
+  });
+  return {all:sorted, op, lat};
+}
+
+function yOf(m){
+  if(state.tab==="all"||state.tab==="open") return m.score;
+  if(state.tab==="lat") return m.score;
+  if(state.tab==="code") return m.d.code;
+  if(state.tab==="math") return m.d.reasoning;
+  if(state.tab==="long") return m.d.longctx;
+  if(state.tab==="mm") return m.d.multimodal;
+  if(state.tab==="agent") return m.d.agent;
+  return m.score;
+}
+function xOf(m){
+  if(state.tab==="lat") return m.ttft;
+  return m.cost;
+}
+
+function filtered(){
+  return DATA.filter(m=>{
+    if(state.q && !(m.name+m.vendor+m.id).toLowerCase().includes(state.q.toLowerCase())) return false;
+    if(state.vendors.size && !state.vendors.has(m.vendor)) return false;
+    if(state.open==="open" && !m.open) return false;
+    if(state.open==="closed" && m.open) return false;
+    if(state.price==="p1" && m.cost>=1) return false;
+    if(state.price==="p2" && (m.cost<1||m.cost>=5)) return false;
+    if(state.price==="p3" && (m.cost<5||m.cost>=15)) return false;
+    if(state.price==="p4" && m.cost<15) return false;
+    if(state.tab==="open" && !m.open) return false;
+    if(state.tab==="lat" && m.ttft==null) return false;
+    if(["code","math","long","mm","agent"].includes(state.tab) && yOf(m)==null) return false;
+    return true;
+  });
+}
+
+function frontierNow(list){
+  const tmp = list.map(m=>({m, x:xOf(m), y:yOf(m)})).filter(p=>p.x!=null && p.y!=null && p.x>0);
+  return tmp.filter(a=> !tmp.some(b=> b!==a && b.x<=a.x && b.y>=a.y && (b.x<a.x || b.y>a.y))).map(p=>p.m).sort((a,b)=>xOf(a)-xOf(b));
+}
+
+function draw(){
+  const svg = document.getElementById("chart");
+  const W=1100, H=560, padL=62, padR=24, padT=22, padB=48;
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  const list = filtered();
+  const xs = list.map(xOf).filter(v=>v!=null && v>0);
+  const ys = list.map(yOf).filter(v=>v!=null);
+  let xmin=Math.min(...xs), xmax=Math.max(...xs), ymin=Math.min(0,...ys), ymax=Math.max(100,...ys);
+  if(!isFinite(xmin)) {xmin=0.05; xmax=30;}
+  if(state.log){ xmin=Math.max(xmin, 0.04); }
+  const xmap = x=>{
+    if(state.tab==="lat"){
+      const tmin=Math.min(...xs), tmax=Math.max(...xs);
+      return padL + (Math.log(x)-Math.log(tmin))/(Math.log(tmax)-Math.log(tmin)+1e-9)*(W-padL-padR);
+    }
+    if(state.log) return padL + (Math.log(x)-Math.log(xmin))/(Math.log(xmax)-Math.log(xmin))*(W-padL-padR);
+    return padL + (x-xmin)/(xmax-xmin+1e-9)*(W-padL-padR);
+  };
+  const ymap = y=> padT + (1-(y-ymin)/(ymax-ymin+1e-9))*(H-padT-padB);
+  const ticks = [];
+  if(state.tab==="lat"){
+    [0.4,1,2,5,10,20,50,100].forEach(t=>{if(t>=xmin && t<=xmax) ticks.push(t);});
+  } else if(state.log){
+    [0.05,0.1,0.2,0.5,1,2,5,10,20,50].forEach(t=>{if(t>=xmin*0.9 && t<=xmax*1.05) ticks.push(t);});
+  } else {
+    const n=6; for(let i=0;i<=n;i++) ticks.push(xmin+(xmax-xmin)*i/n);
+  }
+  let g="";
+  g += `<rect x="0" y="0" width="${W}" height="${H}" fill="#f7fbff"/>`;
+  ticks.forEach(t=>{
+    const x=xmap(t);
+    g += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H-padB}" stroke="#dbe6f3" />`;
+    g += `<text x="${x}" y="${H-padB+16}" text-anchor="middle" font-size="11" fill="#3d5270">${state.tab==="lat"?fmt(t,1): (t>=1?fmt(t,t>=10?0:1):fmt(t,2))}</text>`;
+  });
+  for(let s=0;s<=100;s+=10){
+    const y=ymap(s);
+    g += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#dbe6f3"/>`;
+    g += `<text x="${padL-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#3d5270">${s}</text>`;
+  }
+  if(state.tab!=="lat"){
+    const ks=[8,25,80];
+    ks.forEach((k,i)=>{
+      let d="";
+      for(let px=padL; px<=W-padR; px+=4){
+        const xr = (px-padL)/(W-padL-padR);
+        const cost = state.log? Math.exp(Math.log(xmin)+xr*(Math.log(xmax)-Math.log(xmin))) : xmin+xr*(xmax-xmin);
+        const y=ymap(clip(k*cost, ymin, ymax));
+        d += (px===padL?"M":"L")+px+","+y;
       }
+      g += `<path d="${d}" fill="none" stroke="#9bb6d6" stroke-dasharray="${i===1?"4 3":"2 4"}" stroke-width="1"/>`;
+      const lx = xmap(clip(0.55, xmin, xmax));
+      const ly = ymap(clip(k*0.55, 8, 96));
+      g += `<text x="${lx+6}" y="${ly-4}" font-size="10" fill="#6b7c93">性价比 ${k} 分/$</text>`;
     });
-    
-    updateLang();
-    updateTheme();
-  </script>
+  }
+  const fr = frontierNow(list);
+  if(fr.length>=2){
+    let d="", band="";
+    fr.forEach((m,i)=>{
+      const x=xmap(xOf(m)), y=ymap(yOf(m));
+      d += (i?"L":"M")+x+","+y;
+    });
+    const last=fr[fr.length-1], first=fr[0];
+    band = d + `L${xmap(xOf(last))},${ymap(ymin)} L${xmap(xOf(first))},${ymap(ymin)} Z`;
+    g += `<path d="${band}" fill="rgba(30,90,168,.10)" />`;
+    g += `<path d="${d}" fill="none" stroke="#143a6b" stroke-width="2"/>`;
+  }
+  const ctxMax=Math.max(...DATA.map(m=>m.ctx));
+  list.forEach(m=>{
+    const x=xOf(m), y=yOf(m); if(x==null||y==null||x<=0) return;
+    const r = 4 + 10*Math.sqrt(m.ctx/ctxMax);
+    const on = fr.includes(m);
+    const fill = m.open? "#0d2f5e":"#5b8fc9";
+    const op = on? 1: 0.38;
+    g += `<circle class="pt" data-id="${m.id}" cx="${xmap(x)}" cy="${ymap(y)}" r="${r}" fill="${fill}" fill-opacity="${op}" stroke="${on?"#0b1f3a":"#ffffff"}" stroke-width="${on?1.4:0.6}"/>`;
+    if(state.tab==="all"||state.tab==="open"){
+      const px=xmap(Math.max(0.04, m.pred.b.cost)), py=ymap(clip(m.pred.b.score,0,100));
+      g += `<line x1="${xmap(x)}" y1="${ymap(y)}" x2="${px}" y2="${py}" stroke="#1e5aa8" stroke-dasharray="4 3" stroke-width="${on?1:0.6}" opacity="${on?1:0.35}"/>`;
+      g += `<circle cx="${px}" cy="${py}" r="${r}" fill="none" stroke="#1e5aa8" stroke-width="${on?1.4:0.9}" opacity="${on?1:0.35}"/>`;
+    }
+  });
+  const placed=[];
+  fr.forEach(m=>{
+    let lx=xmap(xOf(m))+10, ly=ymap(yOf(m))-8;
+    placed.forEach(p=>{ if(Math.abs(p.ly-ly)<12 && Math.abs(p.lx-lx)<80) ly -= 12; });
+    placed.push({lx,ly});
+    g += `<text x="${lx}" y="${ly}" font-size="11" fill="#0b1f3a">${m.name}</text>`;
+  });
+  const xlab = state.tab==="lat"? "首字延迟 TTFT（秒，对数）": (state.log? "综合成本 USD / 百万 token（3:1 输入输出，对数）":"综合成本 USD / 百万 token（线性）");
+  const ylab = {all:"综合能力分（0–100）",open:"综合能力分（0–100）",lat:"综合能力分（0–100）",code:"代码维（0–100）",math:"推理维（0–100）",long:"长文维（0–100）",mm:"多模态维（0–100）",agent:"Agent 维（0–100）"}[state.tab]||"能力分（0–100）";
+  g += `<text x="${W/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="#0b1f3a">${xlab}</text>`;
+  g += `<text transform="translate(16,${H/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="#0b1f3a">${ylab}</text>`;
+  svg.innerHTML = g;
+  svg.querySelectorAll(".pt").forEach(el=>{
+    el.addEventListener("mousemove", onTip);
+    el.addEventListener("mouseleave", ()=>{document.getElementById("tt").style.display="none";});
+    el.addEventListener("click", ()=>openSide(el.getAttribute("data-id")));
+  });
+  drawSpark();
+}
+
+function onTip(e){
+  const id=e.currentTarget.getAttribute("data-id");
+  const m=DATA.find(x=>x.id===id);
+  const tt=document.getElementById("tt");
+  tt.style.display="block";
+  tt.style.left=(e.clientX+12)+"px"; tt.style.top=(e.clientY+12)+"px";
+  tt.innerHTML = `<b>${m.name}</b><br>${m.vendor} · ${m.open?"开源":"闭源"} · ${m.tier}<br>
+  成本 ${fmt(m.cost,3)} · 能力 ${fmt(m.score,1)}<br>
+  输入/输出 ${m.price_in}/${m.price_out}<br>
+  上下文 ${m.ctx.toLocaleString()} · ${m.reasoning?"推理":"非推理"}<br>
+  AA ${m.aa??"—"} Elo ${m.arena??"—"} GPQA ${m.gpqa??"—"}<br>
+  SWE ${m.swe??"—"} Pro ${m.swe_pro??"—"} HLE ${m.hle??"—"} AIME ${m.aime??"—"} MMLU ${m.mmlu??"—"}<br>
+  TTFT ${m.ttft??"—"}s · ${m.tps??"—"} tok/s<br>
+  许可 ${m.license}<br>${m.price_note}`;
+}
+
+function openSide(id){
+  const m=DATA.find(x=>x.id===id); if(!m) return;
+  state.sel=id;
+  const el=document.getElementById("side");
+  el.classList.add("show");
+  document.getElementById("overlay").classList.add("show");
+  const src = (m.sources||[]).map(k=>{
+    const s=SRC[k]; return s? `<li><a href="${s[2]}" target="_blank">${s[1]}</a> · ${s[3]}</li>` : `<li>${k}</li>`;
+  }).join("");
+  el.innerHTML = `<button onclick="closeSide()">关闭</button>
+  <h2>${m.name}</h2>
+  <p class="muted">${m.vendor} · ${m.tier} · ${m.open?"开源":"闭源"} · 发布 ${m.released}</p>
+  <p>${m.pos}</p>
+  <p><b>一句话定位：</b>${m.pos}</p>
+  <table class="data" style="min-width:0;width:100%"><tbody>
+  <tr><td>输入/输出价</td><td class="num">$${m.price_in} / $${m.price_out}</td></tr>
+  <tr><td>3:1 综合成本</td><td class="num">$${fmt(m.cost,3)}</td></tr>
+  <tr><td>能力分</td><td class="num">${fmt(m.score,1)}</td></tr>
+  <tr><td>上下文</td><td class="num">${m.ctx.toLocaleString()}</td></tr>
+  <tr><td>推理模型</td><td>${m.reasoning?"是":"否"}</td></tr>
+  <tr><td>许可</td><td>${m.license}</td></tr>
+  <tr><td>参数量</td><td>${m.params||"—"}</td></tr>
+  <tr><td>最小显存 GB</td><td>${m.vram??"—"} ${m.vram?"（推算）":""}</td></tr>
+  <tr><td>TTFT / 吞吐</td><td>${m.ttft??"—"} s / ${m.tps??"—"} tok/s</td></tr>
+  <tr><td>AA Index</td><td>${m.aa??"—"}（${m.aa_effort||""}；max ${m.aa_max??"—"}）</td></tr>
+  <tr><td>LMArena Elo</td><td>${m.arena??"—"}</td></tr>
+  <tr><td>GPQA / HLE</td><td>${m.gpqa??"—"} / ${m.hle??"—"}</td></tr>
+  <tr><td>SWE Verified / Pro</td><td>${m.swe??"—"} / ${m.swe_pro??"—"}</td></tr>
+  <tr><td>AIME / MMLU</td><td>${m.aime??"—"} / ${m.mmlu??"—"}</td></tr>
+  <tr><td>价旗标</td><td>${m.price_flag}</td></tr>
+  <tr><td>统治区间</td><td>${m._all? ("$"+fmt(m.ruleLo,2)+" – "+(m.ruleHi==Infinity?"∞":("$"+fmt(m.ruleHi,2)))):"非前沿"}</td></tr>
+  <tr><td>坐上前沿天数</td><td>${m.daysOn??"—"}</td></tr>
+  </tbody></table>
+  <p class="muted">${m.price_note}</p>
+  <h3>90 天预测（价格轴 / 能力轴）</h3>
+  <p>基线：$${fmt(m.cost,3)} → $${fmt(m.pred.b.cost,3)}（${(m.pred_b_px*100).toFixed(0)}%），能力 ${fmt(m.score,1)} → ${fmt(m.pred.b.score,1)}（${m.pred_b_py>=0?"+":""}${fmt(m.pred_b_py,1)}）。</p>
+  <p>激进：$${fmt(m.pred.a.cost,3)} / ${fmt(m.pred.a.score,1)}；保守：$${fmt(m.pred.c.cost,3)} / ${fmt(m.pred.c.score,1)}。</p>
+  <p>概率 ${m.pred_p}%。触发：${m.pred_event}。失效：${m.pred_fail}。</p>
+  <h3>来源</h3><ul>${src}</ul>`;
+}
+
+function closeSide(){
+  document.getElementById("side").classList.remove("show");
+  const ov=document.getElementById("overlay");
+  if(ov) ov.classList.remove("show");
+}
+
+function renderTable(){
+  const tb=document.querySelector("#tbl tbody");
+  const list=filtered().slice();
+  const frIds=new Set(frontierNow(list).map(m=>m.id));
+  const key=state.sort, dir=state.dir;
+  list.sort((a,b)=>{
+    const va=a[key], vb=b[key];
+    if(va==null && vb==null) return 0;
+    if(va==null) return 1; if(vb==null) return -1;
+    if(typeof va==="string") return va.localeCompare(vb)*dir;
+    return (va-vb)*dir;
+  });
+  tb.innerHTML = list.map(m=>`<tr class="${frIds.has(m.id)?"fr":""}" data-id="${m.id}">
+    <td>${m.name}</td><td>${m.vendor}</td><td>${m.tier}</td><td>${m.open?"开源":"闭源"}</td>
+    <td class="num">${fmt(m.score,1)}</td><td class="num">${fmt(m.cost,3)}</td>
+    <td class="num">${m.price_in}</td><td class="num">${m.price_out}</td>
+    <td class="num">${(m.ctx/1000).toFixed(0)}k</td><td>${m.reasoning?"是":"否"}</td>
+    <td>${m.license}</td><td>${m.params||"—"}</td><td class="num">${m.vram??"—"}</td>
+    <td class="num">${m.ttft??"—"}</td><td class="num">${m.tps??"—"}</td>
+    <td class="num">${m.aa??"—"}</td><td class="num">${m.arena??"—"}</td>
+    <td class="num">${m.gpqa??"—"}</td><td class="num">${m.swe??"—"}</td>
+    <td class="num">${m.swe_pro??"—"}</td><td class="num">${m.aime??"—"}</td>
+    <td class="num">${m.mmlu??"—"}</td><td class="num">${m.hle??"—"}</td>
+    <td>${frIds.has(m.id)?"是":"否"}</td><td class="num">${m.daysOn??"—"}</td>
+    <td class="wrapcell">${m.pos}</td></tr>`).join("");
+  tb.querySelectorAll("tr").forEach(tr=>tr.addEventListener("click",()=>openSide(tr.getAttribute("data-id"))));
+  document.getElementById("nrow").textContent = list.length+" / "+MODELS.length;
+}
+
+function kpis(front){
+  const all=front.all, op=front.op;
+  document.getElementById("k1").textContent = all.length;
+  const closed = pareto(DATA.filter(m=>!m.open),"cost","score");
+  // gap at score ~52
+  function costAt(fr, s){
+    const a=fr.filter(m=>m.score>=s).sort((x,y)=>x.cost-y.cost)[0];
+    return a? a.cost: null;
+  }
+  const cC=costAt(closed,52), cO=costAt(op,52);
+  const gap = (cC&&cO)? (cC/cO): null;
+  document.getElementById("k2").textContent = gap? fmt(gap,2)+"×" : "—";
+  document.getElementById("k3").textContent = "9.4%";
+  const holes = DATA.filter(m=>!m._all && m.score>=20).sort((a,b)=>(b.cost/Math.max(b.score,1))-(a.cost/Math.max(a.score,1)));
+  document.getElementById("k4").textContent = String(Math.min(8, holes.length));
+}
+
+function lists(front){
+  const holes = DATA.filter(m=>!m._all).sort((a,b)=>(b.cost/Math.max(b.score,.1))-(a.cost/Math.max(a.score,.1))).slice(0,8);
+  document.getElementById("holes").innerHTML = holes.map(m=>`<li><b>${m.name}</b> 成本 $${fmt(m.cost,2)} / 分 ${fmt(m.score,1)} = $${fmt(m.cost/Math.max(m.score,.1),3)} 每分。被更便宜且更强的点支配。</li>`).join("");
+  const cpp = DATA.filter(m=>m.score>=8).slice().sort((a,b)=> (a.cost/a.score)-(b.cost/b.score));
+  document.getElementById("cpp").innerHTML = cpp.slice(0,12).map((m,i)=>`<li>${i+1}. ${m.name} · $${fmt(m.cost/m.score,4)} / 分</li>`).join("");
+  document.getElementById("frlist").innerHTML = front.all.slice().sort((a,b)=>a.cost-b.cost).map(m=>`<li><b>${m.name}</b> · $${fmt(m.cost,2)} · ${fmt(m.score,1)} 分 · 统治 $${fmt(m.ruleLo,2)}–${m.ruleHi==Infinity?"∞":fmt(m.ruleHi,2)} · 已 ${m.daysOn} 天 · ${m.pos}</li>`).join("");
+  document.getElementById("oflist").innerHTML = front.op.slice().sort((a,b)=>a.cost-b.cost).map(m=>`<li><b>${m.name}</b> · $${fmt(m.cost,2)} · ${fmt(m.score,1)} 分 · ${m.pos}</li>`).join("");
+  const tabFr = frontierNow(filtered());
+  document.getElementById("tabfr").innerHTML = "<b>当前标签页前沿：</b>" + (tabFr.length? tabFr.map((m,i)=>{
+    const lo=xOf(m), hi=i+1<tabFr.length? xOf(tabFr[i+1]): Infinity;
+    const unit = state.tab==="lat"? "s": "$";
+    return `${m.name}（${unit}${fmt(lo,2)}–${hi==Infinity?"∞":fmt(hi,2)}）`;
+  }).join(" → "): "无");
+  renderPred(front);
+  renderJoinLeave(front);
+  renderDom();
+}
+
+function predPareto(key){
+  const pts = DATA.map(m=>({id:m.id, name:m.name, x:m.pred[key].cost, y:m.pred[key].score}));
+  return pts.filter(a=> a.x>0 && !pts.some(b=> b!==a && b.x<=a.x && b.y>=a.y && (b.x<a.x || b.y>a.y))).sort((a,b)=>a.x-b.x);
+}
+
+function renderPred(front){
+  const rows = front.all.slice().sort((a,b)=>a.cost-b.cost);
+  const tb = document.querySelector("#predtbl tbody");
+  if(!tb) return;
+  tb.innerHTML = rows.map(m=>`<tr class="fr" data-id="${m.id}">
+    <td>${m.name}</td>
+    <td class="num">${fmt(m.cost,3)}</td><td class="num">${fmt(m.score,1)}</td>
+    <td class="num">${fmt(m.pred.c.cost,3)}</td><td class="num">${fmt(m.pred.c.score,1)}</td>
+    <td class="num">${fmt(m.pred.b.cost,3)}</td><td class="num">${fmt(m.pred.b.score,1)}</td>
+    <td class="num">${fmt(m.pred.a.cost,3)}</td><td class="num">${fmt(m.pred.a.score,1)}</td>
+    <td class="num">${(m.pred_b_px*100).toFixed(0)}%</td>
+    <td class="num">${m.pred_b_py>=0?"+":""}${fmt(m.pred_b_py,1)}</td>
+    <td class="num">${m.pred_p}%</td>
+    <td class="wrapcell">${m.pred_event}</td>
+    <td class="wrapcell">${m.pred_fail}</td>
+  </tr>`).join("");
+  tb.querySelectorAll("tr").forEach(tr=>tr.addEventListener("click",()=>openSide(tr.getAttribute("data-id"))));
+}
+
+function slopeOf(pts){
+  if(pts.length<2) return null;
+  const xs = pts.map(p=>Math.log(p.x)), ys = pts.map(p=>p.y);
+  const dx = Math.max(...xs)-Math.min(...xs);
+  const dy = Math.max(...ys)-Math.min(...ys);
+  return dx? dy/dx : null;
+}
+
+function renderJoinLeave(front){
+  const now = front.all;
+  const fut = predPareto("b");
+  const nowIds = new Set(now.map(m=>m.id));
+  const futIds = new Set(fut.map(p=>p.id));
+  const join = fut.filter(p=>!nowIds.has(p.id));
+  const leave = now.filter(m=>!futIds.has(m.id));
+  const nowMed = now.reduce((s,m)=>s+m.cost,0)/Math.max(now.length,1);
+  const futMed = fut.reduce((s,p)=>s+p.x,0)/Math.max(fut.length,1);
+  const drop = (futMed/nowMed-1)*100;
+  const s0 = slopeOf(now.map(m=>({x:m.cost,y:m.score})));
+  const s1 = slopeOf(fut);
+  const steep = (s0&&s1)? (s1>s0*1.08? "变陡": (s1<s0*0.92? "变平": "斜率近似")) : "—";
+  document.getElementById("joinleave").innerHTML =
+    `<p>基线情景下，全量前沿综合成本中位 $${fmt(nowMed,3)} → $${fmt(futMed,3)}，约 <b>${drop.toFixed(1)}%</b>；${steep}。</p>
+     <p><b>可能新进入前沿：</b>${join.length? join.map(p=>p.name+"（$"+fmt(p.x,2)+" / "+fmt(p.y,1)+" 分）").join("、"): "无净新增"}。</p>
+     <p><b>可能跌出前沿：</b>${leave.length? leave.map(m=>m.name).join("、"): "无净跌出"}。</p>
+     <p class="muted">位移拆成价格轴（综合成本相对变化）与能力轴（加减点）。图中空心点=基线。概率与失效条件见上表与侧栏。</p>`;
+}
+
+function dimFrontier(ykey){
+  const pts = DATA.filter(m=>m.d[ykey]!=null).map(m=>({m, x:m.cost, y:m.d[ykey]}));
+  return pts.filter(a=> !pts.some(b=> b!==a && b.x<=a.x && b.y>=a.y && (b.x<a.x || b.y>a.y))).sort((a,b)=>a.x-b.x);
+}
+
+function renderDom(){
+  const lat = pareto(DATA.filter(m=>m.ttft!=null),"ttft","score").slice().sort((a,b)=>a.ttft-b.ttft);
+  const blocks = [
+    ["代码", dimFrontier("code")],
+    ["数学/推理", dimFrontier("reasoning")],
+    ["长文", dimFrontier("longctx")],
+    ["多模态", dimFrontier("multimodal")],
+    ["Agent", dimFrontier("agent")],
+    ["能力-延迟", lat.map(m=>({m, x:m.ttft, y:m.score}))]
+  ];
+  document.getElementById("dombox").innerHTML = blocks.map(([name,fr])=>{
+    const unit = name==="能力-延迟"? "s": "$";
+    const items = fr.map((p,i)=>{
+      const hi = i+1<fr.length? fr[i+1].x : Infinity;
+      const days = p.m.frontier_since? Math.max(0, daysBetween(p.m.frontier_since, CUTOFF)) : daysBetween(p.m.released, CUTOFF);
+      return `<li><b>${p.m.name}</b> · ${unit}${fmt(p.x,2)} · 纵轴 ${fmt(p.y,1)} · 统治 ${unit}${fmt(p.x,2)}–${hi==Infinity?"∞":fmt(hi,2)} · ${days} 天 · ${p.m.pos}</li>`;
+    }).join("");
+    return `<h3>${name}前沿（${fr.length} 点）</h3><ol>${items||"<li>数据不足</li>"}</ol>`;
+  }).join("");
+}
+
+function drawSpark(){
+  const s=document.getElementById("spark");
+  const hist=[{d:"2025-08",c:4.80},{d:"2025-11",c:3.10},{d:"2026-02",c:2.00},{d:"2026-05",c:1.15},{d:"2026-08",c:0.45}];
+  const w=320,h=90,p=16;
+  const cs=hist.map(x=>x.c);
+  const x=i=>p+i*(w-2*p)/(hist.length-1);
+  const y=c=> p+(1-(Math.log(c)-Math.log(0.3))/(Math.log(5)-Math.log(0.3)))*(h-2*p);
+  let d=""; hist.forEach((pt,i)=>{d+=(i?"L":"M")+x(i)+","+y(pt.c);});
+  s.innerHTML = `<rect width="${w}" height="${h}" fill="#f7fbff"/><path d="${d}" fill="none" stroke="#143a6b" stroke-width="2"/>` +
+    hist.map((pt,i)=>`<circle cx="${x(i)}" cy="${y(pt.c)}" r="3" fill="#1e5aa8"/><text x="${x(i)}" y="${h-2}" font-size="9" text-anchor="middle" fill="#3d5270">${pt.d.slice(5)}</text>`).join("");
+}
+
+function sensitivity(){
+  const base = idsOf(pareto(enrich(W0),"cost","score"));
+  const sets = [
+    ["默认 28/24/20/14/14", W0],
+    ["均等 20×5", W_EQ],
+    ["代码加重 40%", W_CODE],
+    ["推理加重 40%", W_RSN]
+  ];
+  let html="";
+  sets.forEach(([name,w])=>{
+    const ids=idsOf(pareto(enrich(w),"cost","score"));
+    const same = ids===base;
+    html += `<li class="${same?"":"fragile"}"><b>${name}</b>：${same?"前沿成员不变":"前沿变形"} → ${pareto(enrich(w),"cost","score").map(m=>m.name).join("、")}</li>`;
+  });
+  document.getElementById("sens").innerHTML = html;
+}
+
+function selfCheck(front){
+  const rows=document.querySelectorAll("#tbl tbody tr").length;
+  const n=MODELS.length;
+  let ok=true, msgs=[];
+  if(n<40){ok=false; msgs.push("池<40");} else msgs.push("池="+n);
+  if(DATA.length!==n){ok=false; msgs.push("DATA≠池");}
+  DATA.forEach(m=>{
+    if(Math.abs(m.cost-(0.75*m.price_in+0.25*m.price_out))>1e-9){ok=false; msgs.push("成本公式不一致 "+m.id);}
+  });
+  front.all.forEach(a=>{
+    if(DATA.some(b=> b.id!==a.id && b.cost<=a.cost && b.score>=a.score && (b.cost<a.cost||b.score>a.score))) {ok=false; msgs.push("前沿矛盾 "+a.id);}
+  });
+  const frIds = front.all.map(m=>m.id).sort().join();
+  const labeled = [...document.querySelectorAll("#chart text")].map(t=>t.textContent);
+  front.all.forEach(m=>{ if(!labeled.some(t=>t.includes(m.name))) { msgs.push("图标签弱匹配 "+m.id);} });
+  const missP = MODELS.filter(m=>m.pred_p==null || !m.pred_fail || !m.pred_event);
+  if(missP.length){ok=false; msgs.push("预测缺概率/失效");} else msgs.push("预测字段齐全");
+  const unfiltered = !state.q && state.vendors.size===0 && state.open==="all" && state.price==="all" && (state.tab==="all");
+  if(unfiltered && rows!==n){ok=false; msgs.push("表行"+rows+"≠池"+n);} else msgs.push("表格可见行="+rows+"；池内="+n);
+  const predRows=document.querySelectorAll("#predtbl tbody tr").length;
+  if(predRows!==front.all.length){ok=false; msgs.push("预测表"+predRows+"≠前沿"+front.all.length);} else msgs.push("预测表=前沿="+predRows);
+  msgs.push("前沿成员="+frIds);
+  const box=document.getElementById("check");
+  box.textContent = (ok?"自检通过。":"自检告警：")+" "+msgs.join("；");
+  if(!ok) console.warn(msgs); else console.log("SELFCHECK", msgs);
+}
+
+function renderAll(){
+  const front=apply();
+  draw(); renderTable(); kpis(front); lists(front); sensitivity(); selfCheck(front);
+  const nm=document.getElementById("nmeta");
+  if(nm) nm.textContent = "池内 "+MODELS.length+" 个模型 · 信源 "+SOURCES.length+" 处";
+  document.getElementById("alg").textContent =
+    "综合成本 = 0.75×输入价 + 0.25×输出价（3:1）。能力分：各基准保持原百分制；Arena Elo 用 (Elo-1200)/(1550-1200)×100；AA Index 用 AA/0.70×100 封顶 100。五维：推理=HLE/GPQA/AIME/AA；代码=SWE/SWE-Pro/TB2.1/WebDev Elo；通用=Arena/MMLU/AA；长文=log(ctx/8k)/log(10M/8k)×100；多模态=模态锚点 0–100（无 MMMU 则标推算）。缺维则在剩余维上重归一化权重。无任何硬能力锚时分数封顶 25，避免缺失数据虚高。帕累托：不存在另一模型同时更便宜（或更低延迟）且更强。默认权重 推理28 代码24 通用20 长文14 多模态14，理由：2026 年生产支出集中在推理与编码，长文窗口已商品化故降权，多模态重要但本图以文本 API 为主。预测：基线用 pred_b_px 乘到综合成本、pred_b_py 加到能力分；激进/保守同理。采集日一律 "+CUTOFF+"。";
+}
+
+function boot(){
+  const vs=[...new Set(MODELS.map(m=>m.vendor))].sort();
+  document.getElementById("vchips").innerHTML = vs.map(v=>`<span class="chip" data-v="${v}">${v}</span>`).join("");
+  document.getElementById("vchips").addEventListener("click", e=>{
+    const c=e.target.closest(".chip"); if(!c) return;
+    const v=c.getAttribute("data-v");
+    if(state.vendors.has(v)) state.vendors.delete(v); else state.vendors.add(v);
+    c.classList.toggle("on"); renderAll();
+  });
+  document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+    t.classList.add("active"); state.tab=t.dataset.tab; renderAll();
+  }));
+  document.getElementById("q").addEventListener("input", e=>{state.q=e.target.value; renderAll();});
+  document.getElementById("openf").addEventListener("change", e=>{state.open=e.target.value; renderAll();});
+  document.getElementById("pricef").addEventListener("change", e=>{state.price=e.target.value; renderAll();});
+  document.getElementById("axis").addEventListener("click", ()=>{state.log=!state.log; document.getElementById("axis").textContent=state.log?"切换线性轴":"切换对数轴"; renderAll();});
+  document.querySelectorAll("#tbl thead th").forEach(th=>{
+    th.addEventListener("click",()=>{
+      const k=th.dataset.k; if(!k) return;
+      if(state.sort===k) state.dir*=-1; else {state.sort=k; state.dir=-1;}
+      renderTable();
+    });
+  });
+  document.getElementById("srcbox").innerHTML = SOURCES.map(s=>`<li>[${s[0]}] ${s[1]} · ${s[3]} · ${s[4]} · <a href="${s[2]}" target="_blank">链接</a></li>`).join("");
+  const nsrc=document.getElementById("nsrc"); if(nsrc) nsrc.textContent = SOURCES.length;
+  const ov=document.getElementById("overlay");
+  if(ov) ov.addEventListener("click", closeSide);
+  renderAll();
+}
+document.addEventListener("DOMContentLoaded", boot);
+window.addEventListener("error", e=> console.error(e.error||e.message));
+</script>
 </body>
 </html>
