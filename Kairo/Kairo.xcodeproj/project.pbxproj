@@ -1,0 +1,575 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		24B100000000000000000101 /* KairoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B100000000000000000201 /* KairoApp.swift */; };
+		24B100000000000000000102 /* KairoModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B100000000000000000202 /* KairoModels.swift */; };
+		24B100000000000000000103 /* SolarTerm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B100000000000000000203 /* SolarTerm.swift */; };
+		24B100000000000000000104 /* CalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B100000000000000000204 /* CalendarService.swift */; };
+		24B100000000000000000105 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B100000000000000000205 /* NotificationService.swift */; };
+		24B100000000000000000106 /* KairoTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B100000000000000000206 /* KairoTheme.swift */; };
+		24B100000000000000000107 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B100000000000000000207 /* RootView.swift */; };
+		24B100000000000000000108 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B100000000000000000208 /* OnboardingView.swift */; };
+		24B100000000000000000109 /* SkyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B100000000000000000209 /* SkyView.swift */; };
+		24B10000000000000000010A /* TideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B10000000000000000020A /* TideView.swift */; };
+		24B10000000000000000010B /* OrbitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B10000000000000000020B /* OrbitView.swift */; };
+		24B10000000000000000010C /* SeedsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B10000000000000000020C /* SeedsView.swift */; };
+		24B10000000000000000010D /* EventEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B10000000000000000020D /* EventEditorView.swift */; };
+		24B10000000000000000010E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B10000000000000000020E /* SettingsView.swift */; };
+		24B10000000000000000010F /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B10000000000000000020F /* Components.swift */; };
+		24B100000000000000000110 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 24B100000000000000000210 /* Assets.xcassets */; };
+		24B100000000000000000111 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 24B100000000000000000211 /* Localizable.xcstrings */; };
+		24B100000000000000000112 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 24B100000000000000000212 /* PrivacyInfo.xcprivacy */; };
+		24B100000000000000000113 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 24B100000000000000000213 /* InfoPlist.strings */; };
+		24B100000000000000000114 /* KairoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B100000000000000000214 /* KairoTests.swift */; };
+		24B100000000000000000115 /* EventKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 24B100000000000000000215 /* EventKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		24B100000000000000000301 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 24B100000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 24B100000000000000000401;
+			remoteInfo = Kairo;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		24B100000000000000000201 /* KairoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KairoApp.swift; sourceTree = "<group>"; };
+		24B100000000000000000202 /* KairoModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KairoModels.swift; sourceTree = "<group>"; };
+		24B100000000000000000203 /* SolarTerm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolarTerm.swift; sourceTree = "<group>"; };
+		24B100000000000000000204 /* CalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarService.swift; sourceTree = "<group>"; };
+		24B100000000000000000205 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		24B100000000000000000206 /* KairoTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KairoTheme.swift; sourceTree = "<group>"; };
+		24B100000000000000000207 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		24B100000000000000000208 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		24B100000000000000000209 /* SkyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkyView.swift; sourceTree = "<group>"; };
+		24B10000000000000000020A /* TideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideView.swift; sourceTree = "<group>"; };
+		24B10000000000000000020B /* OrbitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrbitView.swift; sourceTree = "<group>"; };
+		24B10000000000000000020C /* SeedsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedsView.swift; sourceTree = "<group>"; };
+		24B10000000000000000020D /* EventEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventEditorView.swift; sourceTree = "<group>"; };
+		24B10000000000000000020E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		24B10000000000000000020F /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		24B100000000000000000210 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		24B100000000000000000211 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		24B100000000000000000212 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		24B100000000000000000214 /* KairoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KairoTests.swift; sourceTree = "<group>"; };
+		24B100000000000000000215 /* EventKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = EventKit.framework; path = System/Library/Frameworks/EventKit.framework; sourceTree = SDKROOT; };
+		24B100000000000000000216 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		24B100000000000000000217 /* Kairo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Kairo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		24B100000000000000000218 /* KairoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KairoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		24B100000000000000000219 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		24B10000000000000000021A /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		24B100000000000000000501 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				24B100000000000000000115 /* EventKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		24B100000000000000000502 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		24B100000000000000000601 = {
+			isa = PBXGroup;
+			children = (
+				24B100000000000000000602 /* Kairo */,
+				24B100000000000000000608 /* KairoTests */,
+				24B100000000000000000609 /* Frameworks */,
+				24B10000000000000000060A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		24B100000000000000000602 /* Kairo */ = {
+			isa = PBXGroup;
+			children = (
+				24B100000000000000000201 /* KairoApp.swift */,
+				24B100000000000000000216 /* Info.plist */,
+				24B100000000000000000212 /* PrivacyInfo.xcprivacy */,
+				24B100000000000000000210 /* Assets.xcassets */,
+				24B100000000000000000603 /* Models */,
+				24B100000000000000000604 /* Services */,
+				24B100000000000000000605 /* Theme */,
+				24B100000000000000000606 /* Views */,
+				24B100000000000000000607 /* Resources */,
+			);
+			path = Kairo;
+			sourceTree = "<group>";
+		};
+		24B100000000000000000603 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				24B100000000000000000202 /* KairoModels.swift */,
+				24B100000000000000000203 /* SolarTerm.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		24B100000000000000000604 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				24B100000000000000000204 /* CalendarService.swift */,
+				24B100000000000000000205 /* NotificationService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		24B100000000000000000605 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				24B100000000000000000206 /* KairoTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		24B100000000000000000606 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				24B100000000000000000207 /* RootView.swift */,
+				24B100000000000000000208 /* OnboardingView.swift */,
+				24B100000000000000000209 /* SkyView.swift */,
+				24B10000000000000000020A /* TideView.swift */,
+				24B10000000000000000020B /* OrbitView.swift */,
+				24B10000000000000000020C /* SeedsView.swift */,
+				24B10000000000000000020D /* EventEditorView.swift */,
+				24B10000000000000000020E /* SettingsView.swift */,
+				24B10000000000000000020F /* Components.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		24B100000000000000000607 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				24B100000000000000000211 /* Localizable.xcstrings */,
+				24B100000000000000000213 /* InfoPlist.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		24B100000000000000000608 /* KairoTests */ = {
+			isa = PBXGroup;
+			children = (
+				24B100000000000000000214 /* KairoTests.swift */,
+			);
+			path = KairoTests;
+			sourceTree = "<group>";
+		};
+		24B100000000000000000609 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				24B100000000000000000215 /* EventKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		24B10000000000000000060A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				24B100000000000000000217 /* Kairo.app */,
+				24B100000000000000000218 /* KairoTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		24B100000000000000000401 /* Kairo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 24B100000000000000000701 /* Build configuration list for PBXNativeTarget "Kairo" */;
+			buildPhases = (
+				24B100000000000000000801 /* Sources */,
+				24B100000000000000000501 /* Frameworks */,
+				24B100000000000000000802 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Kairo;
+			productName = Kairo;
+			productReference = 24B100000000000000000217 /* Kairo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		24B100000000000000000402 /* KairoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 24B100000000000000000702 /* Build configuration list for PBXNativeTarget "KairoTests" */;
+			buildPhases = (
+				24B100000000000000000803 /* Sources */,
+				24B100000000000000000502 /* Frameworks */,
+				24B100000000000000000804 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				24B100000000000000000901 /* PBXTargetDependency */,
+			);
+			name = KairoTests;
+			productName = KairoTests;
+			productReference = 24B100000000000000000218 /* KairoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		24B100000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					24B100000000000000000401 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					24B100000000000000000402 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 24B100000000000000000401;
+					};
+				};
+			};
+			buildConfigurationList = 24B100000000000000000703 /* Build configuration list for PBXProject "Kairo" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 24B100000000000000000601;
+			productRefGroup = 24B10000000000000000060A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				24B100000000000000000401 /* Kairo */,
+				24B100000000000000000402 /* KairoTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		24B100000000000000000802 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				24B100000000000000000110 /* Assets.xcassets in Resources */,
+				24B100000000000000000111 /* Localizable.xcstrings in Resources */,
+				24B100000000000000000112 /* PrivacyInfo.xcprivacy in Resources */,
+				24B100000000000000000113 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		24B100000000000000000804 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		24B100000000000000000801 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				24B100000000000000000101 /* KairoApp.swift in Sources */,
+				24B100000000000000000102 /* KairoModels.swift in Sources */,
+				24B100000000000000000103 /* SolarTerm.swift in Sources */,
+				24B100000000000000000104 /* CalendarService.swift in Sources */,
+				24B100000000000000000105 /* NotificationService.swift in Sources */,
+				24B100000000000000000106 /* KairoTheme.swift in Sources */,
+				24B100000000000000000107 /* RootView.swift in Sources */,
+				24B100000000000000000108 /* OnboardingView.swift in Sources */,
+				24B100000000000000000109 /* SkyView.swift in Sources */,
+				24B10000000000000000010A /* TideView.swift in Sources */,
+				24B10000000000000000010B /* OrbitView.swift in Sources */,
+				24B10000000000000000010C /* SeedsView.swift in Sources */,
+				24B10000000000000000010D /* EventEditorView.swift in Sources */,
+				24B10000000000000000010E /* SettingsView.swift in Sources */,
+				24B10000000000000000010F /* Components.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		24B100000000000000000803 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				24B100000000000000000114 /* KairoTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		24B100000000000000000901 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 24B100000000000000000401 /* Kairo */;
+			targetProxy = 24B100000000000000000301 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		24B100000000000000000213 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				24B100000000000000000219 /* en */,
+				24B10000000000000000021A /* zh-Hans */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		24B100000000000000000A01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		24B100000000000000000A02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		24B100000000000000000A03 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Kairo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Kairo;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.kairo.timing;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		24B100000000000000000A04 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Kairo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Kairo;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.kairo.timing;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		24B100000000000000000A05 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.kairo.timing.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Kairo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Kairo";
+			};
+			name = Debug;
+		};
+		24B100000000000000000A06 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.kairo.timing.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Kairo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Kairo";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		24B100000000000000000701 /* Build configuration list for PBXNativeTarget "Kairo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				24B100000000000000000A03 /* Debug */,
+				24B100000000000000000A04 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		24B100000000000000000702 /* Build configuration list for PBXNativeTarget "KairoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				24B100000000000000000A05 /* Debug */,
+				24B100000000000000000A06 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		24B100000000000000000703 /* Build configuration list for PBXProject "Kairo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				24B100000000000000000A01 /* Debug */,
+				24B100000000000000000A02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 24B100000000000000000001 /* Project object */;
+}

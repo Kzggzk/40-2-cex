@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>Kairo</string>
+	<key>CFBundleSpokenName</key>
+	<string>Kairo</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Kairo reads your calendars to draw your year as a sky, your week as a tide, and your day as an orbit. Events stay on this device.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Kairo needs full calendar access so it can show existing events in the sky, tide, and orbit views, and let you edit them. Nothing is uploaded.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>Kairo can add events you create to your Apple Calendar. You can later grant full access to see existing events in the sky.</string>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+</dict>
+</plist>

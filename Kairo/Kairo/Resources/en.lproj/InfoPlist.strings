@@ -1,0 +1,4 @@
+CFBundleDisplayName = "Kairo";
+NSCalendarsUsageDescription = "Kairo reads your calendars to draw your year as a sky, your week as a tide, and your day as an orbit. Events stay on this device.";
+NSCalendarsFullAccessUsageDescription = "Kairo needs full calendar access so it can show existing events in the sky, tide, and orbit views, and let you edit them. Nothing is uploaded.";
+NSCalendarsWriteOnlyAccessUsageDescription = "Kairo can add events you create to your Apple Calendar. You can later grant full access to see existing events in the sky.";

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kairo / 时机 · Privacy Policy</title>
+  <meta name="description" content="Privacy policy for the Kairo calendar app. No accounts. No event servers. On-device only.">
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; font-family: "Iowan Old Style", "Songti SC", Georgia, serif; background: #070b14; color: #e8e4d8; line-height: 1.7; }
+    main { max-width: 680px; margin: 0 auto; padding: 48px 20px 80px; }
+    h1 { font-weight: 600; letter-spacing: -0.03em; }
+    h2 { font-size: 1.15rem; margin-top: 2rem; color: #ecc25a; }
+    p, li { color: #c8c3b6; }
+    a { color: #ecc25a; }
+    .meta { color: #8b877c; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="meta">Kairo / 时机 · Effective 15 August 2026</p>
+    <h1>Privacy Policy</h1>
+    <p>Kairo (“时机”) is a calendar app. It does not create user accounts and does not operate a backend for your events.</p>
+
+    <h2>中文摘要</h2>
+    <p>时机不注册账号，不为你的日程运营服务器。你授权的苹果日历通过系统 EventKit 在本机读取与写入；种子和本机日程用 SwiftData 存在这台设备上；开花提醒使用本地通知。我们不出售数据，不做广告追踪，也不把日程上传到开发者的服务器。</p>
+
+    <h2>What we store on your device</h2>
+    <ul>
+      <li>Interface preferences (theme, week start, onboarding) in UserDefaults.</li>
+      <li>Seeds (intentions) and optional local events in SwiftData / Core Data on device.</li>
+      <li>Optional local notifications for the morning a seed blooms.</li>
+    </ul>
+
+    <h2>Apple Calendar</h2>
+    <p>If you grant calendar access, Kairo reads and writes events through Apple EventKit. Those events remain in the calendars you already use (including iCloud Calendar if you enabled it with Apple). Kairo does not upload calendar contents to a developer-operated server.</p>
+
+    <h2>What we do not collect</h2>
+    <p>No analytics SDK, no advertising identifier, no crash-reporting third party, no account email, no location permission. The App Privacy nutrition labels for this app are “Data Not Collected”.</p>
+
+    <h2>Children</h2>
+    <p>Kairo is rated 4+ and is not directed at children under 13. It does not knowingly collect personal data from children.</p>
+
+    <h2>Contact</h2>
+    <p>Questions: open an issue on the project repository or use the in-app Support page.</p>
+    <p><a href="support.html">Support</a></p>
+  </main>
+</body>
+</html>
