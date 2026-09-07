@@ -43,8 +43,15 @@ final class CalendarService {
 
     func requestAccess() async {
         do {
-            let granted = try await store.requestFullAccessToEvents()
-            access = granted ? .full : .denied
+            if try await store.requestFullAccessToEvents() {
+                access = .full
+                return
+            }
+            if try await store.requestWriteOnlyAccessToEvents() {
+                access = .writeOnly
+                return
+            }
+            access = .denied
         } catch {
             lastError = error.localizedDescription
             refreshAccess()
@@ -87,7 +94,7 @@ final class CalendarService {
                     match.title = draft.title.trimmed
                     match.notes = draft.notes
                     match.start = draft.start
-                    match.end = draft.isAllDay ? draft.start.addingTimeInterval(86_400) : draft.end
+                    match.end = draft.isAllDay ? TimeMath.allDayEnd(from: draft.start) : draft.end
                     match.isAllDay = draft.isAllDay
                     try modelContext.save()
                     return
@@ -105,7 +112,7 @@ final class CalendarService {
             title: draft.title.trimmed,
             notes: draft.notes,
             start: draft.start,
-            end: draft.isAllDay ? draft.start.addingTimeInterval(86_400) : draft.end,
+            end: draft.isAllDay ? TimeMath.allDayEnd(from: draft.start) : draft.end,
             isAllDay: draft.isAllDay,
             hue: Double.random(in: 0.08...0.18)
         )
@@ -139,7 +146,7 @@ final class CalendarService {
         event.notes = draft.notes.isEmpty ? nil : draft.notes
         event.isAllDay = draft.isAllDay
         event.startDate = draft.start
-        event.endDate = draft.isAllDay ? draft.start.addingTimeInterval(86_400) : max(draft.end, draft.start.addingTimeInterval(15 * 60))
+        event.endDate = draft.isAllDay ? TimeMath.allDayEnd(from: draft.start) : max(draft.end, draft.start.addingTimeInterval(15 * 60))
     }
 
     private static func map(_ event: EKEvent) -> KairoEvent {
